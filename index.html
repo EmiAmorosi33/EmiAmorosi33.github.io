@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emi Amorosi — Documentando historias reales</title>
+  <meta name="description" content="Portfolio de Emi Amorosi. Producción audiovisual, fotografía, storytelling visual y postproducción. Documentando historias reales a través de la narrativa audiovisual.">
+  <meta name="author" content="Emi Amorosi">
+  <meta property="og:title" content="Emi Amorosi — Documentando historias reales">
+  <meta property="og:description" content="Producción audiovisual, fotografía, storytelling visual y postproducción.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="#hero" class="header__logo">Emi Amorosi</a>
+
+      <nav class="header__nav">
+        <ul class="nav__links">
+          <li><a href="#areas" class="nav__link" data-es="Intereses" data-en="Interests">Intereses</a></li>
+          <li><a href="#projects" class="nav__link" data-es="Proyectos" data-en="Projects">Proyectos</a></li>
+          <li><a href="#process" class="nav__link" data-es="Proceso" data-en="Process">Proceso</a></li>
+          <li><a href="#skills" class="nav__link" data-es="Herramientas" data-en="Tools">Herramientas</a></li>
+          <li><a href="#vision" class="nav__link" data-es="Visión" data-en="Vision">Visión</a></li>
+          <li><a href="#contact" class="nav__link" data-es="Contacto" data-en="Contact">Contacto</a></li>
+        </ul>
+
+        <div class="nav__controls">
+          <!-- Language Toggle -->
+          <button class="nav__lang-btn" id="langToggle" aria-label="Cambiar idioma" data-es="EN" data-en="ES">EN</button>
+
+          <!-- Dark Mode Toggle -->
+          <button class="nav__toggle-btn" id="themeToggle" aria-label="Cambiar tema">
+            <svg id="themeIcon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg id="themeIcon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button class="nav__menu-btn" id="menuToggle" aria-label="Menú">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== MOBILE NAV ========== -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#areas" class="mobile-nav__link" data-es="Intereses" data-en="Interests">Intereses</a>
+    <a href="#projects" class="mobile-nav__link" data-es="Proyectos" data-en="Projects">Proyectos</a>
+    <a href="#process" class="mobile-nav__link" data-es="Proceso" data-en="Process">Proceso</a>
+    <a href="#skills" class="mobile-nav__link" data-es="Herramientas" data-en="Tools">Herramientas</a>
+    <a href="#vision" class="mobile-nav__link" data-es="Visión" data-en="Vision">Visión</a>
+    <a href="#contact" class="mobile-nav__link" data-es="Contacto" data-en="Contact">Contacto</a>
+    <div class="mobile-nav__controls">
+      <button class="nav__lang-btn" id="langToggleMobile" aria-label="Cambiar idioma" data-es="EN" data-en="ES">EN</button>
+      <button class="nav__toggle-btn" id="themeToggleMobile" aria-label="Cambiar tema">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
+      <div class="hero__bg">
+        <img src="assets/images/hero-bg.png" alt="Cinematic landscape — documentary filmmaker at golden hour" loading="eager">
+      </div>
+      <div class="hero__overlay"></div>
+
+      <div class="hero__content">
+        <h1 class="hero__name">Emi Amorosi</h1>
+        <p class="hero__headline" data-es="Documentando historias reales a través de la narrativa audiovisual." data-en="Documenting real stories through audiovisual storytelling.">Documentando historias reales a través de la narrativa audiovisual.</p>
+        <p class="hero__subheadline" data-es="Producción audiovisual, fotografía, storytelling visual y postproducción." data-en="Audiovisual production, photography, visual storytelling and post-production.">Producción audiovisual, fotografía, storytelling visual y postproducción.</p>
+        <div class="hero__ctas">
+          <a href="#projects" class="btn btn--primary" data-es="Ver Proyectos" data-en="View Projects">Ver Proyectos</a>
+          <a href="#contact" class="btn btn--ghost" data-es="Contacto" data-en="Contact">Contacto</a>
+        </div>
+      </div>
+
+      <div class="hero__scroll">
+        <div class="hero__scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ========== AREAS OF INTEREST ========== -->
+    <section class="section" id="areas">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section__label" data-es="Áreas de Interés" data-en="Areas of Interest">Áreas de Interés</span>
+          <h2 class="section__title" data-es="Los temas que me impulsan a contar historias." data-en="The topics that drive me to tell stories.">Los temas que me impulsan a contar historias.</h2>
+          <p class="section__subtitle" data-es="Cada área representa un universo de historias por descubrir, documentar y compartir." data-en="Each area represents a universe of stories to discover, document and share.">Cada área representa un universo de historias por descubrir, documentar y compartir.</p>
+        </div>
+
+        <div class="areas-grid">
+          <!-- Technology -->
+          <div class="area-card reveal reveal--delay-1">
+            <div class="area-card__image">
+              <img src="assets/images/area-technology.png" alt="Tecnología" loading="lazy">
+            </div>
+            <div class="area-card__overlay"></div>
+            <div class="area-card__content">
+              <h3 class="area-card__title" data-es="Tecnología" data-en="Technology">Tecnología</h3>
+              <p class="area-card__desc" data-es="Innovación y herramientas del futuro" data-en="Innovation and tools of the future">Innovación y herramientas del futuro</p>
+            </div>
+          </div>
+
+          <!-- Science -->
+          <div class="area-card reveal reveal--delay-2">
+            <div class="area-card__image">
+              <img src="assets/images/area-science.png" alt="Ciencia" loading="lazy">
+            </div>
+            <div class="area-card__overlay"></div>
+            <div class="area-card__content">
+              <h3 class="area-card__title" data-es="Ciencia" data-en="Science">Ciencia</h3>
+              <p class="area-card__desc" data-es="Descubrimientos y conocimiento" data-en="Discoveries and knowledge">Descubrimientos y conocimiento</p>
+            </div>
+          </div>
+
+          <!-- Nature -->
+          <div class="area-card reveal reveal--delay-3">
+            <div class="area-card__image">
+              <img src="assets/images/area-nature.png" alt="Naturaleza" loading="lazy">
+            </div>
+            <div class="area-card__overlay"></div>
+            <div class="area-card__content">
+              <h3 class="area-card__title" data-es="Naturaleza" data-en="Nature">Naturaleza</h3>
+              <p class="area-card__desc" data-es="Ecosistemas y vida silvestre" data-en="Ecosystems and wildlife">Ecosistemas y vida silvestre</p>
+            </div>
+          </div>
+
+          <!-- Sports -->
+          <div class="area-card reveal reveal--delay-4">
+            <div class="area-card__image">
+              <img src="assets/images/area-sports.png" alt="Deportes" loading="lazy">
+            </div>
+            <div class="area-card__overlay"></div>
+            <div class="area-card__content">
+              <h3 class="area-card__title" data-es="Deportes" data-en="Sports">Deportes</h3>
+              <p class="area-card__desc" data-es="Historias de superación y disciplina" data-en="Stories of perseverance and discipline">Historias de superación y disciplina</p>
+            </div>
+          </div>
+
+          <!-- Culture -->
+          <div class="area-card reveal reveal--delay-5">
+            <div class="area-card__image">
+              <img src="assets/images/area-culture.png" alt="Cultura" loading="lazy">
+            </div>
+            <div class="area-card__overlay"></div>
+            <div class="area-card__content">
+              <h3 class="area-card__title" data-es="Cultura" data-en="Culture">Cultura</h3>
+              <p class="area-card__desc" data-es="Tradiciones, identidad y expresión" data-en="Traditions, identity and expression">Tradiciones, identidad y expresión</p>
+            </div>
+          </div>
+
+          <!-- Exploration -->
+          <div class="area-card reveal reveal--delay-6">
+            <div class="area-card__image">
+              <img src="assets/images/area-exploration.png" alt="Exploración" loading="lazy">
+            </div>
+            <div class="area-card__overlay"></div>
+            <div class="area-card__content">
+              <h3 class="area-card__title" data-es="Exploración" data-en="Exploration">Exploración</h3>
+              <p class="area-card__desc" data-es="Territorios, viajes y aventura" data-en="Territories, travel and adventure">Territorios, viajes y aventura</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FEATURED PROJECTS ========== -->
+    <section class="section section--alt" id="projects">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section__label" data-es="Proyectos Destacados" data-en="Featured Projects">Proyectos Destacados</span>
+          <h2 class="section__title" data-es="Cada proyecto es una historia que merece ser contada." data-en="Every project is a story worth telling.">Cada proyecto es una historia que merece ser contada.</h2>
+          <p class="section__subtitle" data-es="Una selección de trabajos en fotografía, video y producción documental." data-en="A selection of works in photography, video and documentary production.">Una selección de trabajos en fotografía, video y producción documental.</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="projects__tabs reveal">
+          <button class="projects__tab is-active" data-filter="all" data-es="Todos" data-en="All">Todos</button>
+          <button class="projects__tab" data-filter="photography" data-es="Fotografía" data-en="Photography">Fotografía</button>
+          <button class="projects__tab" data-filter="travel" data-es="Videos de Viaje" data-en="Travel Videos">Videos de Viaje</button>
+          <button class="projects__tab" data-filter="documentary" data-es="Documental" data-en="Documentary">Documental</button>
+          <button class="projects__tab" data-filter="academic" data-es="Académico" data-en="Academic">Académico</button>
+          <button class="projects__tab" data-filter="reels" data-es="Reels" data-en="Reels">Reels</button>
+        </div>
+
+        <!-- Project Grid -->
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1 - Photography -->
+          <article class="project-card reveal reveal--delay-1" data-category="photography">
+            <div class="project-card__image">
+              <img src="assets/images/project-photo.png" alt="Proyecto fotográfico" loading="lazy">
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__category" data-es="Fotografía" data-en="Photography">Fotografía</span>
+              <h3 class="project-card__title" data-es="Luces Urbanas" data-en="Urban Lights">Luces Urbanas</h3>
+              <p class="project-card__desc" data-es="Exploración visual de la ciudad nocturna y sus contrastes." data-en="Visual exploration of the nighttime city and its contrasts.">Exploración visual de la ciudad nocturna y sus contrastes.</p>
+            </div>
+          </article>
+
+          <!-- Project 2 - Travel -->
+          <article class="project-card reveal reveal--delay-2" data-category="travel">
+            <div class="project-card__image">
+              <img src="assets/images/project-travel.png" alt="Video de viaje" loading="lazy">
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__category" data-es="Video de Viaje" data-en="Travel Video">Video de Viaje</span>
+              <h3 class="project-card__title" data-es="Caminos del Sur" data-en="Southern Roads">Caminos del Sur</h3>
+              <p class="project-card__desc" data-es="Registro audiovisual de paisajes y rutas patagónicas." data-en="Audiovisual record of Patagonian landscapes and routes.">Registro audiovisual de paisajes y rutas patagónicas.</p>
+            </div>
+          </article>
+
+          <!-- Project 3 - Documentary -->
+          <article class="project-card reveal reveal--delay-3" data-category="documentary">
+            <div class="project-card__image">
+              <img src="assets/images/project-documentary.png" alt="Proyecto documental" loading="lazy">
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__category" data-es="Documental" data-en="Documentary">Documental</span>
+              <h3 class="project-card__title" data-es="Voces del Oficio" data-en="Voices of the Craft">Voces del Oficio</h3>
+              <p class="project-card__desc" data-es="Retratos íntimos de artesanos y sus procesos creativos." data-en="Intimate portraits of artisans and their creative processes.">Retratos íntimos de artesanos y sus procesos creativos.</p>
+            </div>
+          </article>
+
+          <!-- Project 4 - Academic (Coming Soon) -->
+          <article class="project-card reveal reveal--delay-1" data-category="academic">
+            <div class="project-card__image">
+              <div class="project-card__placeholder">
+                <svg class="project-card__placeholder-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                </svg>
+                <span class="project-card__placeholder-text" data-es="Próximamente" data-en="Coming Soon">Próximamente</span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__category" data-es="Académico" data-en="Academic">Académico</span>
+              <h3 class="project-card__title" data-es="Proyecto Universitario" data-en="University Project">Proyecto Universitario</h3>
+              <p class="project-card__desc" data-es="Producción académica en desarrollo." data-en="Academic production in development.">Producción académica en desarrollo.</p>
+            </div>
+          </article>
+
+          <!-- Project 5 - Reels (Coming Soon) -->
+          <article class="project-card reveal reveal--delay-2" data-category="reels">
+            <div class="project-card__image">
+              <div class="project-card__placeholder">
+                <svg class="project-card__placeholder-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                  <line x1="7" y1="2" x2="7" y2="22"></line>
+                  <line x1="17" y1="2" x2="17" y2="22"></line>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <line x1="2" y1="7" x2="7" y2="7"></line>
+                  <line x1="2" y1="17" x2="7" y2="17"></line>
+                  <line x1="17" y1="17" x2="22" y2="17"></line>
+                  <line x1="17" y1="7" x2="22" y2="7"></line>
+                </svg>
+                <span class="project-card__placeholder-text" data-es="Próximamente" data-en="Coming Soon">Próximamente</span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__category">Reels</span>
+              <h3 class="project-card__title" data-es="Contenido de Formato Corto" data-en="Short-Form Content">Contenido de Formato Corto</h3>
+              <p class="project-card__desc" data-es="Narrativas breves y dinámicas para redes sociales." data-en="Brief, dynamic narratives for social media.">Narrativas breves y dinámicas para redes sociales.</p>
+            </div>
+          </article>
+
+          <!-- Project 6 - Photography (Coming Soon) -->
+          <article class="project-card reveal reveal--delay-3" data-category="photography">
+            <div class="project-card__image">
+              <div class="project-card__placeholder">
+                <svg class="project-card__placeholder-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+                <span class="project-card__placeholder-text" data-es="Próximamente" data-en="Coming Soon">Próximamente</span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__category" data-es="Fotografía" data-en="Photography">Fotografía</span>
+              <h3 class="project-card__title" data-es="Serie Fotográfica" data-en="Photo Series">Serie Fotográfica</h3>
+              <p class="project-card__desc" data-es="Nuevo proyecto fotográfico en preparación." data-en="New photography project in preparation.">Nuevo proyecto fotográfico en preparación.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROCESS ========== -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section__label" data-es="Proceso" data-en="Process">Proceso</span>
+          <h2 class="section__title" data-es="De la idea a la historia final." data-en="From idea to final story.">De la idea a la historia final.</h2>
+          <p class="section__subtitle" data-es="Cada proyecto sigue un flujo de trabajo que garantiza calidad narrativa y visual." data-en="Every project follows a workflow that ensures narrative and visual quality.">Cada proyecto sigue un flujo de trabajo que garantiza calidad narrativa y visual.</p>
+        </div>
+
+        <div class="process-timeline reveal">
+          <!-- Step 1 -->
+          <div class="process-step">
+            <div class="process-step__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <span class="process-step__number">01</span>
+            <h3 class="process-step__title" data-es="Investigación" data-en="Research">Investigación</h3>
+            <p class="process-step__desc" data-es="Explorar el tema, entender el contexto y planificar el enfoque narrativo." data-en="Explore the topic, understand the context and plan the narrative approach.">Explorar el tema, entender el contexto y planificar el enfoque narrativo.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="process-step">
+            <div class="process-step__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+            </div>
+            <span class="process-step__number">02</span>
+            <h3 class="process-step__title" data-es="Producción" data-en="Production">Producción</h3>
+            <p class="process-step__desc" data-es="Organizar recursos, equipo y logística para la captura." data-en="Organize resources, equipment and logistics for capture.">Organizar recursos, equipo y logística para la captura.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="process-step">
+            <div class="process-step__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+              </svg>
+            </div>
+            <span class="process-step__number">03</span>
+            <h3 class="process-step__title" data-es="Registro en Campo" data-en="Field Recording">Registro en Campo</h3>
+            <p class="process-step__desc" data-es="Capturar el material visual y sonoro en el lugar de los hechos." data-en="Capture visual and audio material on location.">Capturar el material visual y sonoro en el lugar de los hechos.</p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="process-step">
+            <div class="process-step__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </div>
+            <span class="process-step__number">04</span>
+            <h3 class="process-step__title" data-es="Edición" data-en="Editing">Edición</h3>
+            <p class="process-step__desc" data-es="Seleccionar, cortar y dar forma a la narrativa visual y sonora." data-en="Select, cut and shape the visual and audio narrative.">Seleccionar, cortar y dar forma a la narrativa visual y sonora.</p>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="process-step">
+            <div class="process-step__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <span class="process-step__number">05</span>
+            <h3 class="process-step__title" data-es="Storytelling Final" data-en="Final Storytelling">Storytelling Final</h3>
+            <p class="process-step__desc" data-es="Entregar una historia completa, pulida y lista para su audiencia." data-en="Deliver a complete, polished story ready for its audience.">Entregar una historia completa, pulida y lista para su audiencia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS & TOOLS ========== -->
+    <section class="section section--alt" id="skills">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section__label" data-es="Herramientas y Habilidades" data-en="Skills & Tools">Herramientas y Habilidades</span>
+          <h2 class="section__title" data-es="Las herramientas que dan vida a las historias." data-en="The tools that bring stories to life.">Las herramientas que dan vida a las historias.</h2>
+        </div>
+
+        <div class="skills-grid">
+          <!-- DaVinci Resolve -->
+          <div class="skill-card reveal reveal--delay-1">
+            <div class="skill-card__icon">🎬</div>
+            <div class="skill-card__info">
+              <h3 class="skill-card__name">DaVinci Resolve</h3>
+              <p class="skill-card__category" data-es="Edición y Colorización" data-en="Editing & Color Grading">Edición y Colorización</p>
+            </div>
+          </div>
+
+          <!-- Lightroom -->
+          <div class="skill-card reveal reveal--delay-2">
+            <div class="skill-card__icon">📷</div>
+            <div class="skill-card__info">
+              <h3 class="skill-card__name">Adobe Lightroom</h3>
+              <p class="skill-card__category" data-es="Revelado Fotográfico" data-en="Photo Editing">Revelado Fotográfico</p>
+            </div>
+          </div>
+
+          <!-- Premiere Pro -->
+          <div class="skill-card reveal reveal--delay-3">
+            <div class="skill-card__icon">🎞️</div>
+            <div class="skill-card__info">
+              <h3 class="skill-card__name">Adobe Premiere Pro</h3>
+              <p class="skill-card__category" data-es="Edición de Video" data-en="Video Editing">Edición de Video</p>
+            </div>
+          </div>
+
+          <!-- Illustrator -->
+          <div class="skill-card reveal reveal--delay-4">
+            <div class="skill-card__icon">✏️</div>
+            <div class="skill-card__info">
+              <h3 class="skill-card__name">Adobe Illustrator</h3>
+              <p class="skill-card__category" data-es="Diseño Gráfico" data-en="Graphic Design">Diseño Gráfico</p>
+            </div>
+          </div>
+
+          <!-- Audition -->
+          <div class="skill-card reveal reveal--delay-5">
+            <div class="skill-card__icon">🎙️</div>
+            <div class="skill-card__info">
+              <h3 class="skill-card__name">Adobe Audition</h3>
+              <p class="skill-card__category" data-es="Edición de Audio" data-en="Audio Editing">Edición de Audio</p>
+            </div>
+          </div>
+
+          <!-- Sony ZV-E10 -->
+          <div class="skill-card reveal reveal--delay-6">
+            <div class="skill-card__icon">📹</div>
+            <div class="skill-card__info">
+              <h3 class="skill-card__name">Sony ZV-E10</h3>
+              <p class="skill-card__category" data-es="Cámara Principal" data-en="Main Camera">Cámara Principal</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROFESSIONAL VISION ========== -->
+    <section class="section" id="vision">
+      <div class="container">
+        <div class="vision__content reveal">
+          <span class="section__label" data-es="Visión Profesional" data-en="Professional Vision">Visión Profesional</span>
+          <div class="vision__accent-line"></div>
+          <blockquote class="vision__quote" data-es="Mi objetivo es documentar personas, eventos, experiencias y organizaciones a través de la narrativa audiovisual — construyendo un archivo visual de historias reales que inspiren, informen y conecten." data-en="My goal is to document people, events, experiences and organizations through audiovisual storytelling — building a visual archive of real stories that inspire, inform and connect.">Mi objetivo es documentar personas, eventos, experiencias y organizaciones a través de la narrativa audiovisual — construyendo un archivo visual de historias reales que inspiren, informen y conecten.</blockquote>
+          <p class="vision__body" data-es="Creo que cada persona, cada lugar y cada momento tiene una historia que merece ser contada con la misma dedicación y calidad que una producción profesional. Busco combinar la curiosidad periodística con la sensibilidad cinematográfica para crear contenido que trascienda." data-en="I believe every person, every place and every moment has a story that deserves to be told with the same dedication and quality as a professional production. I seek to combine journalistic curiosity with cinematic sensibility to create content that transcends.">Creo que cada persona, cada lugar y cada momento tiene una historia que merece ser contada con la misma dedicación y calidad que una producción profesional. Busco combinar la curiosidad periodística con la sensibilidad cinematográfica para crear contenido que trascienda.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="section section--alt" id="contact">
+      <div class="container">
+        <div class="contact__content reveal">
+          <span class="section__label" data-es="Contacto" data-en="Contact">Contacto</span>
+          <h2 class="section__title" data-es="Trabajemos juntos." data-en="Let's work together.">Trabajemos juntos.</h2>
+          <p class="section__subtitle" style="margin-left:auto;margin-right:auto;" data-es="¿Tenés un proyecto, una historia o una idea? Me encantaría escucharla." data-en="Do you have a project, a story or an idea? I'd love to hear about it.">¿Tenés un proyecto, una historia o una idea? Me encantaría escucharla.</p>
+
+          <div class="contact__links">
+            <!-- LinkedIn -->
+            <a href="https://linkedin.com/in/emiamorosi" target="_blank" rel="noopener noreferrer" class="contact-link" id="contact-linkedin">
+              <svg class="contact-link__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:emi@example.com" class="contact-link" id="contact-email">
+              <svg class="contact-link__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>Email</span>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/emiamorosi" target="_blank" rel="noopener noreferrer" class="contact-link" id="contact-instagram">
+              <svg class="contact-link__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <p data-es="© 2025 Emi Amorosi. Todos los derechos reservados." data-en="© 2025 Emi Amorosi. All rights reserved.">© 2025 Emi Amorosi. Todos los derechos reservados.</p>
+        <div class="footer__links">
+          <a href="#hero" class="footer__link" data-es="Inicio" data-en="Home">Inicio</a>
+          <a href="#projects" class="footer__link" data-es="Proyectos" data-en="Projects">Proyectos</a>
+          <a href="#contact" class="footer__link" data-es="Contacto" data-en="Contact">Contacto</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
