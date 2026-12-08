@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="g-corto-03" cx="70%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#2a241f"/>
+      <stop offset="55%" stop-color="#191917"/>
+      <stop offset="100%" stop-color="#121210"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#g-corto-03)"/>
+  <rect x="0" y="0" width="1280" height="84" fill="#0c0c0b" fill-opacity="0.72"/><rect x="0" y="636" width="1280" height="84" fill="#0c0c0b" fill-opacity="0.72"/>
+  <circle cx="640" cy="360" r="110" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+  <line x1="626" y1="360" x2="654" y2="360" stroke="#e57a35" stroke-width="1.5"/>
+  <line x1="640" y1="346" x2="640" y2="374" stroke="#e57a35" stroke-width="1.5"/>
+  <circle cx="48" cy="44" r="4.5" fill="#e57a35"/>
+  <text x="64" y="49" fill="#ecece6" fill-opacity="0.88" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="2">CUADRO 03 // CORTOMETRAJE</text>
+  <text x="1232" y="49" text-anchor="end" fill="#a1a298" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">00:09:51:18</text>
+  <text x="640" y="414" text-anchor="middle" fill="#ecece6" fill-opacity="0.72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing="1.4">[PLACEHOLDER · REEMPLAZAR POR FOTOGRAMA O LINK]</text>
+  <text x="48" y="694" fill="#a1a298" fill-opacity="0.82" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1">FICCIÓN · MONTAJE NARRATIVO</text>
+</svg>

@@ -1,542 +1,534 @@
-<!DOCTYPE html>
-<html lang="es" data-theme="light">
+<!doctype html>
+<html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Emi Amorosi — Documentando historias reales</title>
-  <meta name="description" content="Portfolio de Emi Amorosi. Producción audiovisual, fotografía, storytelling visual y postproducción. Documentando historias reales a través de la narrativa audiovisual.">
-  <meta name="author" content="Emi Amorosi">
-  <meta property="og:title" content="Emi Amorosi — Documentando historias reales">
-  <meta property="og:description" content="Producción audiovisual, fotografía, storytelling visual y postproducción.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emi Amorosi · Edición de video, Cámara y Fotografía</title>
+  <meta name="description" content="Portafolio audiovisual y fotográfico de Emi Amorosi. Montaje, registro de cámara, color y fotografía para videoclips, documentales, cortometrajes y eventos.">
+  <meta name="theme-color" content="#121210">
+
+  <!-- Vista previa al compartir (WhatsApp, LinkedIn, redes) -->
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:url" content="https://emiamorosi33.github.io/">
+  <meta property="og:title" content="Emi Amorosi · Edición de video, Cámara y Fotografía">
+  <meta property="og:description" content="Videoclips, documentales, cortometrajes, películas y eventos. DaVinci Resolve, Lightroom, Audition e Illustrator.">
+  <meta property="og:image" content="https://emiamorosi33.github.io/assets/og-preview.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Emi Amorosi · Edición de video, Cámara y Fotografía">
+  <meta name="twitter:description" content="Portafolio audiovisual y fotográfico de Emi Amorosi.">
+  <meta name="twitter:image" content="https://emiamorosi33.github.io/assets/og-preview.png">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
 
-  <!-- ========== HEADER ========== -->
-  <header class="header" id="header">
-    <div class="header__inner">
-      <a href="#hero" class="header__logo">Emi Amorosi</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Emi Amorosi</span>
+      </a>
 
-      <nav class="header__nav">
-        <ul class="nav__links">
-          <li><a href="#areas" class="nav__link" data-es="Intereses" data-en="Interests">Intereses</a></li>
-          <li><a href="#projects" class="nav__link" data-es="Proyectos" data-en="Projects">Proyectos</a></li>
-          <li><a href="#process" class="nav__link" data-es="Proceso" data-en="Process">Proceso</a></li>
-          <li><a href="#skills" class="nav__link" data-es="Herramientas" data-en="Tools">Herramientas</a></li>
-          <li><a href="#vision" class="nav__link" data-es="Visión" data-en="Vision">Visión</a></li>
-          <li><a href="#contact" class="nav__link" data-es="Contacto" data-en="Contact">Contacto</a></li>
-        </ul>
-
-        <div class="nav__controls">
-          <!-- Language Toggle -->
-          <button class="nav__lang-btn" id="langToggle" aria-label="Cambiar idioma" data-es="EN" data-en="ES">EN</button>
-
-          <!-- Dark Mode Toggle -->
-          <button class="nav__toggle-btn" id="themeToggle" aria-label="Cambiar tema">
-            <svg id="themeIcon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-            <svg id="themeIcon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-          </button>
-
-          <!-- Mobile Menu Button -->
-          <button class="nav__menu-btn" id="menuToggle" aria-label="Menú">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+      <nav class="nav" aria-label="Navegación principal">
+        <div class="nav-track" id="nav-track">
+          <span class="nav-pill" id="nav-pill" aria-hidden="true"></span>
+          <a href="#inicio" data-section="inicio" aria-current="location">Inicio</a>
+          <a href="#reel" data-section="reel">Reel</a>
+          <a href="#trabajos" data-section="trabajos">Trabajos</a>
+          <a href="#fotografia" data-section="fotografia">Fotografía</a>
+          <a href="#perfil" data-section="perfil">Perfil</a>
+          <a href="#contacto" data-section="contacto">Contacto</a>
         </div>
       </nav>
+
+      <button
+        type="button"
+        class="theme-btn"
+        id="theme-toggle"
+        aria-pressed="false"
+        aria-label="Cambiar a cuarto oscuro"
+        title="Cambiar entre Mesa de luz y Cuarto oscuro"
+      >
+        <span class="theme-icons" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+          </svg>
+        </span>
+      </button>
     </div>
   </header>
 
-  <!-- ========== MOBILE NAV ========== -->
-  <div class="mobile-nav" id="mobileNav">
-    <a href="#areas" class="mobile-nav__link" data-es="Intereses" data-en="Interests">Intereses</a>
-    <a href="#projects" class="mobile-nav__link" data-es="Proyectos" data-en="Projects">Proyectos</a>
-    <a href="#process" class="mobile-nav__link" data-es="Proceso" data-en="Process">Proceso</a>
-    <a href="#skills" class="mobile-nav__link" data-es="Herramientas" data-en="Tools">Herramientas</a>
-    <a href="#vision" class="mobile-nav__link" data-es="Visión" data-en="Vision">Visión</a>
-    <a href="#contact" class="mobile-nav__link" data-es="Contacto" data-en="Contact">Contacto</a>
-    <div class="mobile-nav__controls">
-      <button class="nav__lang-btn" id="langToggleMobile" aria-label="Cambiar idioma" data-es="EN" data-en="ES">EN</button>
-      <button class="nav__toggle-btn" id="themeToggleMobile" aria-label="Cambiar tema">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line>
-          <line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line>
-          <line x1="21" y1="12" x2="23" y2="12"></line>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-      </button>
-    </div>
-  </div>
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="eyebrow" id="hero-eyebrow">Edición de video · Cámara · Fotografía</p>
+        <h1 class="hero-title" id="hero-title"><span id="hero-name">Emi Amorosi</span><span class="dot">.</span></h1>
+        <p class="hero-lead" id="hero-lead">
+          Montaje, registro de cámara y fotografía para videoclips, documentales, cortometrajes, películas y eventos.
+        </p>
 
-  <main>
-
-    <!-- ========== HERO ========== -->
-    <section class="hero" id="hero">
-      <div class="hero__bg">
-        <img src="assets/images/hero-bg.png" alt="Cinematic landscape — documentary filmmaker at golden hour" loading="eager">
-      </div>
-      <div class="hero__overlay"></div>
-
-      <div class="hero__content">
-        <h1 class="hero__name">Emi Amorosi</h1>
-        <p class="hero__headline" data-es="Documentando historias reales a través de la narrativa audiovisual." data-en="Documenting real stories through audiovisual storytelling.">Documentando historias reales a través de la narrativa audiovisual.</p>
-        <p class="hero__subheadline" data-es="Producción audiovisual, fotografía, storytelling visual y postproducción." data-en="Audiovisual production, photography, visual storytelling and post-production.">Producción audiovisual, fotografía, storytelling visual y postproducción.</p>
-        <div class="hero__ctas">
-          <a href="#projects" class="btn btn--primary" data-es="Ver Proyectos" data-en="View Projects">Ver Proyectos</a>
-          <a href="#contact" class="btn btn--ghost" data-es="Contacto" data-en="Contact">Contacto</a>
-        </div>
-      </div>
-
-      <div class="hero__scroll">
-        <div class="hero__scroll-line"></div>
-      </div>
-    </section>
-
-    <!-- ========== AREAS OF INTEREST ========== -->
-    <section class="section" id="areas">
-      <div class="container">
-        <div class="section-header section-header--center reveal">
-          <span class="section__label" data-es="Áreas de Interés" data-en="Areas of Interest">Áreas de Interés</span>
-          <h2 class="section__title" data-es="Los temas que me impulsan a contar historias." data-en="The topics that drive me to tell stories.">Los temas que me impulsan a contar historias.</h2>
-          <p class="section__subtitle" data-es="Cada área representa un universo de historias por descubrir, documentar y compartir." data-en="Each area represents a universe of stories to discover, document and share.">Cada área representa un universo de historias por descubrir, documentar y compartir.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="#trabajos">Ver trabajos</a>
+          <a class="btn btn-contrast" href="#contacto">Contacto</a>
+          <a class="btn" id="hero-cv" href="assets/cv-emi-amorosi.pdf" download="CV-Emi-Amorosi.pdf">CV</a>
         </div>
 
-        <div class="areas-grid">
-          <!-- Technology -->
-          <div class="area-card reveal reveal--delay-1">
-            <div class="area-card__image">
-              <img src="assets/images/area-technology.png" alt="Tecnología" loading="lazy">
-            </div>
-            <div class="area-card__overlay"></div>
-            <div class="area-card__content">
-              <h3 class="area-card__title" data-es="Tecnología" data-en="Technology">Tecnología</h3>
-              <p class="area-card__desc" data-es="Innovación y herramientas del futuro" data-en="Innovation and tools of the future">Innovación y herramientas del futuro</p>
-            </div>
+        <div class="hero-specs" id="hero-specs">
+          <div class="spec-item">
+            <h2>Formatos</h2>
+            <p>Videoclips · Documentales · Cortometrajes · Películas · Casamientos</p>
           </div>
-
-          <!-- Science -->
-          <div class="area-card reveal reveal--delay-2">
-            <div class="area-card__image">
-              <img src="assets/images/area-science.png" alt="Ciencia" loading="lazy">
-            </div>
-            <div class="area-card__overlay"></div>
-            <div class="area-card__content">
-              <h3 class="area-card__title" data-es="Ciencia" data-en="Science">Ciencia</h3>
-              <p class="area-card__desc" data-es="Descubrimientos y conocimiento" data-en="Discoveries and knowledge">Descubrimientos y conocimiento</p>
-            </div>
+          <div class="spec-item">
+            <h2>Roles</h2>
+            <p>Edición y montaje · Operación de cámara · Corrección de color · Foto fija</p>
           </div>
-
-          <!-- Nature -->
-          <div class="area-card reveal reveal--delay-3">
-            <div class="area-card__image">
-              <img src="assets/images/area-nature.png" alt="Naturaleza" loading="lazy">
-            </div>
-            <div class="area-card__overlay"></div>
-            <div class="area-card__content">
-              <h3 class="area-card__title" data-es="Naturaleza" data-en="Nature">Naturaleza</h3>
-              <p class="area-card__desc" data-es="Ecosistemas y vida silvestre" data-en="Ecosystems and wildlife">Ecosistemas y vida silvestre</p>
-            </div>
-          </div>
-
-          <!-- Sports -->
-          <div class="area-card reveal reveal--delay-4">
-            <div class="area-card__image">
-              <img src="assets/images/area-sports.png" alt="Deportes" loading="lazy">
-            </div>
-            <div class="area-card__overlay"></div>
-            <div class="area-card__content">
-              <h3 class="area-card__title" data-es="Deportes" data-en="Sports">Deportes</h3>
-              <p class="area-card__desc" data-es="Historias de superación y disciplina" data-en="Stories of perseverance and discipline">Historias de superación y disciplina</p>
-            </div>
-          </div>
-
-          <!-- Culture -->
-          <div class="area-card reveal reveal--delay-5">
-            <div class="area-card__image">
-              <img src="assets/images/area-culture.png" alt="Cultura" loading="lazy">
-            </div>
-            <div class="area-card__overlay"></div>
-            <div class="area-card__content">
-              <h3 class="area-card__title" data-es="Cultura" data-en="Culture">Cultura</h3>
-              <p class="area-card__desc" data-es="Tradiciones, identidad y expresión" data-en="Traditions, identity and expression">Tradiciones, identidad y expresión</p>
-            </div>
-          </div>
-
-          <!-- Exploration -->
-          <div class="area-card reveal reveal--delay-6">
-            <div class="area-card__image">
-              <img src="assets/images/area-exploration.png" alt="Exploración" loading="lazy">
-            </div>
-            <div class="area-card__overlay"></div>
-            <div class="area-card__content">
-              <h3 class="area-card__title" data-es="Exploración" data-en="Exploration">Exploración</h3>
-              <p class="area-card__desc" data-es="Territorios, viajes y aventura" data-en="Territories, travel and adventure">Territorios, viajes y aventura</p>
-            </div>
+          <div class="spec-item">
+            <h2>Herramientas</h2>
+            <p>DaVinci Resolve · Adobe Lightroom · Adobe Audition · Adobe Illustrator</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========== FEATURED PROJECTS ========== -->
-    <section class="section section--alt" id="projects">
-      <div class="container">
-        <div class="section-header section-header--center reveal">
-          <span class="section__label" data-es="Proyectos Destacados" data-en="Featured Projects">Proyectos Destacados</span>
-          <h2 class="section__title" data-es="Cada proyecto es una historia que merece ser contada." data-en="Every project is a story worth telling.">Cada proyecto es una historia que merece ser contada.</h2>
-          <p class="section__subtitle" data-es="Una selección de trabajos en fotografía, video y producción documental." data-en="A selection of works in photography, video and documentary production.">Una selección de trabajos en fotografía, video y producción documental.</p>
+    <!-- SHOWREEL / DESTACADO -->
+    <section class="section reveal" id="reel" aria-labelledby="h-reel">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="h-reel">Showreel<sup>00</sup></h2>
+          <p class="section-note" id="reel-note">
+            Selección rápida de ritmo, cámara y color. Abrí el visor para ver la ficha completa o reproducir el reel.
+          </p>
         </div>
 
-        <!-- Tabs -->
-        <div class="projects__tabs reveal">
-          <button class="projects__tab is-active" data-filter="all" data-es="Todos" data-en="All">Todos</button>
-          <button class="projects__tab" data-filter="photography" data-es="Fotografía" data-en="Photography">Fotografía</button>
-          <button class="projects__tab" data-filter="travel" data-es="Videos de Viaje" data-en="Travel Videos">Videos de Viaje</button>
-          <button class="projects__tab" data-filter="documentary" data-es="Documental" data-en="Documentary">Documental</button>
-          <button class="projects__tab" data-filter="academic" data-es="Académico" data-en="Academic">Académico</button>
-          <button class="projects__tab" data-filter="reels" data-es="Reels" data-en="Reels">Reels</button>
+        <article class="reel-card">
+          <div class="reel-stage">
+            <img id="reel-thumb" src="assets/placeholders/reel.svg" alt="Cuadro de prueba para Showreel 2026 de Emi Amorosi" width="1280" height="720">
+          </div>
+          <div class="reel-bar">
+            <div class="reel-meta">
+              <strong id="reel-title">Showreel · Selección de montaje y cámara</strong>
+              <span class="eyebrow" id="reel-role">Edición · Cámara · Corrección de color · 01:45 [Placeholder]</span>
+            </div>
+            <button type="button" class="btn" id="reel-open" data-project="showreel-2026">
+              Abrir visor / Ficha ↗
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- INDICE DE TRABAJOS AUDIOVISUALES -->
+    <section class="section reveal" id="trabajos" aria-labelledby="h-trabajos">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="h-trabajos">Trabajos<sup id="work-count">06</sup></h2>
+          <p class="section-note" id="work-note">
+            Cada proyecto detalla qué rol cumplí, cómo lo trabajé y las herramientas usadas. Tocá cualquier fila para abrir el caso.
+          </p>
         </div>
 
-        <!-- Project Grid -->
-        <div class="projects-grid" id="projectsGrid">
-          <!-- Project 1 - Photography -->
-          <article class="project-card reveal reveal--delay-1" data-category="photography">
-            <div class="project-card__image">
-              <img src="assets/images/project-photo.png" alt="Proyecto fotográfico" loading="lazy">
-            </div>
-            <div class="project-card__body">
-              <span class="project-card__category" data-es="Fotografía" data-en="Photography">Fotografía</span>
-              <h3 class="project-card__title" data-es="Luces Urbanas" data-en="Urban Lights">Luces Urbanas</h3>
-              <p class="project-card__desc" data-es="Exploración visual de la ciudad nocturna y sus contrastes." data-en="Visual exploration of the nighttime city and its contrasts.">Exploración visual de la ciudad nocturna y sus contrastes.</p>
-            </div>
-          </article>
+        <div class="filters" id="work-filters" role="group" aria-label="Filtrar trabajos por rol o género">
+          <button type="button" class="chip" data-filter="" aria-pressed="true">Todos <span>06</span></button>
+          <button type="button" class="chip" data-filter="edicion" aria-pressed="false">Edición <span>05</span></button>
+          <button type="button" class="chip" data-filter="camara" aria-pressed="false">Cámara <span>04</span></button>
+          <button type="button" class="chip" data-filter="videoclip" aria-pressed="false">Videoclip <span>02</span></button>
+          <button type="button" class="chip" data-filter="documental" aria-pressed="false">Documental <span>01</span></button>
+          <button type="button" class="chip" data-filter="cortometraje" aria-pressed="false">Cortometraje <span>01</span></button>
+          <button type="button" class="chip" data-filter="eventos" aria-pressed="false">Eventos <span>01</span></button>
+        </div>
 
-          <!-- Project 2 - Travel -->
-          <article class="project-card reveal reveal--delay-2" data-category="travel">
-            <div class="project-card__image">
-              <img src="assets/images/project-travel.png" alt="Video de viaje" loading="lazy">
-            </div>
-            <div class="project-card__body">
-              <span class="project-card__category" data-es="Video de Viaje" data-en="Travel Video">Video de Viaje</span>
-              <h3 class="project-card__title" data-es="Caminos del Sur" data-en="Southern Roads">Caminos del Sur</h3>
-              <p class="project-card__desc" data-es="Registro audiovisual de paisajes y rutas patagónicas." data-en="Audiovisual record of Patagonian landscapes and routes.">Registro audiovisual de paisajes y rutas patagónicas.</p>
-            </div>
-          </article>
+        <ul class="work-list" id="work-list">
+          <li class="work-item" data-filters="edicion,videoclip">
+            <button type="button" class="work-row" data-project="videoclip-pulso-nocturno" data-thumb="assets/placeholders/videoclip-01.svg">
+              <span class="work-code">01</span>
+              <span class="work-main">
+                <span class="work-title">[Placeholder] Videoclip — Artista / Banda</span>
+                <span class="work-genre">Videoclip</span>
+              </span>
+              <span class="work-role">Edición · Corrección de color</span>
+              <span class="work-year">2026</span>
+              <span class="work-mobile-thumb">
+                <img src="assets/placeholders/videoclip-01.svg" alt="Fotograma placeholder del videoclip 01" loading="lazy" width="640" height="360">
+              </span>
+            </button>
+          </li>
 
-          <!-- Project 3 - Documentary -->
-          <article class="project-card reveal reveal--delay-3" data-category="documentary">
-            <div class="project-card__image">
-              <img src="assets/images/project-documentary.png" alt="Proyecto documental" loading="lazy">
-            </div>
-            <div class="project-card__body">
-              <span class="project-card__category" data-es="Documental" data-en="Documentary">Documental</span>
-              <h3 class="project-card__title" data-es="Voces del Oficio" data-en="Voices of the Craft">Voces del Oficio</h3>
-              <p class="project-card__desc" data-es="Retratos íntimos de artesanos y sus procesos creativos." data-en="Intimate portraits of artisans and their creative processes.">Retratos íntimos de artesanos y sus procesos creativos.</p>
-            </div>
-          </article>
+          <li class="work-item" data-filters="camara,edicion,documental">
+            <button type="button" class="work-row" data-project="documental-oficios-de-ruta" data-thumb="assets/placeholders/doc-02.svg">
+              <span class="work-code">02</span>
+              <span class="work-main">
+                <span class="work-title">[Placeholder] Documental — Historia / Territorio</span>
+                <span class="work-genre">Documental</span>
+              </span>
+              <span class="work-role">Cámara · Edición</span>
+              <span class="work-year">2026</span>
+              <span class="work-mobile-thumb">
+                <img src="assets/placeholders/doc-02.svg" alt="Fotograma placeholder del documental 02" loading="lazy" width="640" height="360">
+              </span>
+            </button>
+          </li>
 
-          <!-- Project 4 - Academic (Coming Soon) -->
-          <article class="project-card reveal reveal--delay-1" data-category="academic">
-            <div class="project-card__image">
-              <div class="project-card__placeholder">
-                <svg class="project-card__placeholder-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="23 7 16 12 23 17 23 7"></polygon>
-                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
-                </svg>
-                <span class="project-card__placeholder-text" data-es="Próximamente" data-en="Coming Soon">Próximamente</span>
+          <li class="work-item" data-filters="edicion,cortometraje">
+            <button type="button" class="work-row" data-project="corto-la-ultima-toma" data-thumb="assets/placeholders/corto-03.svg">
+              <span class="work-code">03</span>
+              <span class="work-main">
+                <span class="work-title">[Placeholder] Cortometraje — Título de ficción</span>
+                <span class="work-genre">Cortometraje</span>
+              </span>
+              <span class="work-role">Edición · Diseño gráfico de créditos</span>
+              <span class="work-year">2025</span>
+              <span class="work-mobile-thumb">
+                <img src="assets/placeholders/corto-03.svg" alt="Fotograma placeholder del cortometraje 03" loading="lazy" width="640" height="360">
+              </span>
+            </button>
+          </li>
+
+          <li class="work-item" data-filters="camara,edicion,eventos">
+            <button type="button" class="work-row" data-project="evento-casamiento-editorial" data-thumb="assets/placeholders/boda-04.svg">
+              <span class="work-code">04</span>
+              <span class="work-main">
+                <span class="work-title">[Placeholder] Casamiento — Resumen documental</span>
+                <span class="work-genre">Evento · Casamiento</span>
+              </span>
+              <span class="work-role">Cámara · Edición · Color</span>
+              <span class="work-year">2026</span>
+              <span class="work-mobile-thumb">
+                <img src="assets/placeholders/boda-04.svg" alt="Fotograma placeholder de cobertura de casamiento 04" loading="lazy" width="640" height="360">
+              </span>
+            </button>
+          </li>
+
+          <li class="work-item" data-filters="camara,edicion,pelicula">
+            <button type="button" class="work-row" data-project="pelicula-asistencia-montaje" data-thumb="assets/placeholders/pelicula-05.svg">
+              <span class="work-code">05</span>
+              <span class="work-main">
+                <span class="work-title">[Placeholder] Película / Largometraje — Participación</span>
+                <span class="work-genre">Película</span>
+              </span>
+              <span class="work-role">Cámara B · Asistencia de edición</span>
+              <span class="work-year">2025</span>
+              <span class="work-mobile-thumb">
+                <img src="assets/placeholders/pelicula-05.svg" alt="Fotograma placeholder de largometraje 05" loading="lazy" width="640" height="360">
+              </span>
+            </button>
+          </li>
+
+          <li class="work-item" data-filters="camara,videoclip">
+            <button type="button" class="work-row" data-project="videoclip-sesion-en-vivo" data-thumb="assets/placeholders/videoclip-06.svg">
+              <span class="work-code">06</span>
+              <span class="work-main">
+                <span class="work-title">[Placeholder] Live Session / Videoclip en plano secuencia</span>
+                <span class="work-genre">Videoclip</span>
+              </span>
+              <span class="work-role">Cámara · Color</span>
+              <span class="work-year">2026</span>
+              <span class="work-mobile-thumb">
+                <img src="assets/placeholders/videoclip-06.svg" alt="Fotograma placeholder de sesión en vivo 06" loading="lazy" width="640" height="360">
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ALBUMES DE FOTOGRAFIA -->
+    <section class="section reveal" id="fotografia" aria-labelledby="h-foto">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="h-foto">Fotografía<sup id="photo-count">04</sup></h2>
+          <p class="section-note" id="photo-note">
+            Álbumes organizados por serie o evento. Tocá cualquiera para abrir la galería completa de imágenes.
+          </p>
+        </div>
+
+        <div class="photo-grid" id="photo-grid">
+          <article class="photo-card">
+            <button type="button" class="photo-trigger album-card" data-serie="serie-backstage-rodaje">
+              <div class="album-stack">
+                <div class="album-stack-photo">
+                  <img src="assets/placeholders/foto-rodaje.svg" alt="[Placeholder] Backstage & Foto fija de rodaje" loading="lazy" width="1200" height="800">
+                </div>
+                <div class="album-stack-glass">
+                  <div class="album-glass-top">
+                    <span class="eyebrow photo-code">ÁLBUM 01 · 04 FOTOS</span>
+                    <span class="album-open" aria-hidden="true">↗</span>
+                  </div>
+                  <div class="album-glass-bottom">
+                    <h3 class="photo-title">[Placeholder] Backstage &amp; Foto fija de rodaje</h3>
+                    <p class="photo-specs">35mm / Digital · Luz disponible · Lightroom</p>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div class="project-card__body">
-              <span class="project-card__category" data-es="Académico" data-en="Academic">Académico</span>
-              <h3 class="project-card__title" data-es="Proyecto Universitario" data-en="University Project">Proyecto Universitario</h3>
-              <p class="project-card__desc" data-es="Producción académica en desarrollo." data-en="Academic production in development.">Producción académica en desarrollo.</p>
-            </div>
+            </button>
           </article>
 
-          <!-- Project 5 - Reels (Coming Soon) -->
-          <article class="project-card reveal reveal--delay-2" data-category="reels">
-            <div class="project-card__image">
-              <div class="project-card__placeholder">
-                <svg class="project-card__placeholder-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
-                  <line x1="7" y1="2" x2="7" y2="22"></line>
-                  <line x1="17" y1="2" x2="17" y2="22"></line>
-                  <line x1="2" y1="12" x2="22" y2="12"></line>
-                  <line x1="2" y1="7" x2="7" y2="7"></line>
-                  <line x1="2" y1="17" x2="7" y2="17"></line>
-                  <line x1="17" y1="17" x2="22" y2="17"></line>
-                  <line x1="17" y1="7" x2="22" y2="7"></line>
-                </svg>
-                <span class="project-card__placeholder-text" data-es="Próximamente" data-en="Coming Soon">Próximamente</span>
+          <article class="photo-card">
+            <button type="button" class="photo-trigger album-card" data-serie="serie-casamientos">
+              <div class="album-stack">
+                <div class="album-stack-photo">
+                  <img src="assets/placeholders/foto-casamiento.svg" alt="[Placeholder] Casamientos y eventos sociales" loading="lazy" width="1200" height="800">
+                </div>
+                <div class="album-stack-glass">
+                  <div class="album-glass-top">
+                    <span class="eyebrow photo-code">ÁLBUM 02 · 04 FOTOS</span>
+                    <span class="album-open" aria-hidden="true">↗</span>
+                  </div>
+                  <div class="album-glass-bottom">
+                    <h3 class="photo-title">[Placeholder] Casamientos y eventos sociales</h3>
+                    <p class="photo-specs">Cobertura completa · Revelado orgánico · Lightroom</p>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div class="project-card__body">
-              <span class="project-card__category">Reels</span>
-              <h3 class="project-card__title" data-es="Contenido de Formato Corto" data-en="Short-Form Content">Contenido de Formato Corto</h3>
-              <p class="project-card__desc" data-es="Narrativas breves y dinámicas para redes sociales." data-en="Brief, dynamic narratives for social media.">Narrativas breves y dinámicas para redes sociales.</p>
-            </div>
+            </button>
           </article>
 
-          <!-- Project 6 - Photography (Coming Soon) -->
-          <article class="project-card reveal reveal--delay-3" data-category="photography">
-            <div class="project-card__image">
-              <div class="project-card__placeholder">
-                <svg class="project-card__placeholder-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                  <circle cx="12" cy="13" r="4"></circle>
-                </svg>
-                <span class="project-card__placeholder-text" data-es="Próximamente" data-en="Coming Soon">Próximamente</span>
+          <article class="photo-card">
+            <button type="button" class="photo-trigger album-card" data-serie="serie-retrato-editorial">
+              <div class="album-stack">
+                <div class="album-stack-photo">
+                  <img src="assets/placeholders/foto-retrato.svg" alt="[Placeholder] Retrato artístico / Músicos" loading="lazy" width="960" height="1200">
+                </div>
+                <div class="album-stack-glass">
+                  <div class="album-glass-top">
+                    <span class="eyebrow photo-code">ÁLBUM 03 · 04 FOTOS</span>
+                    <span class="album-open" aria-hidden="true">↗</span>
+                  </div>
+                  <div class="album-glass-bottom">
+                    <h3 class="photo-title">[Placeholder] Retrato artístico / Músicos</h3>
+                    <p class="photo-specs">Retrato 4:5 · Luz natural / tungsteno · Lightroom</p>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div class="project-card__body">
-              <span class="project-card__category" data-es="Fotografía" data-en="Photography">Fotografía</span>
-              <h3 class="project-card__title" data-es="Serie Fotográfica" data-en="Photo Series">Serie Fotográfica</h3>
-              <p class="project-card__desc" data-es="Nuevo proyecto fotográfico en preparación." data-en="New photography project in preparation.">Nuevo proyecto fotográfico en preparación.</p>
-            </div>
+            </button>
+          </article>
+
+          <article class="photo-card">
+            <button type="button" class="photo-trigger album-card" data-serie="serie-ensayo-documental">
+              <div class="album-stack">
+                <div class="album-stack-photo">
+                  <img src="assets/placeholders/foto-documental.svg" alt="[Placeholder] Ensayo fotográfico documental" loading="lazy" width="1200" height="800">
+                </div>
+                <div class="album-stack-glass">
+                  <div class="album-glass-top">
+                    <span class="eyebrow photo-code">ÁLBUM 04 · 04 FOTOS</span>
+                    <span class="album-open" aria-hidden="true">↗</span>
+                  </div>
+                  <div class="album-glass-bottom">
+                    <h3 class="photo-title">[Placeholder] Ensayo fotográfico documental</h3>
+                    <p class="photo-specs">Serie narrativa · Color cálido / B&amp;N · Lightroom</p>
+                  </div>
+                </div>
+              </div>
+            </button>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ========== PROCESS ========== -->
-    <section class="section" id="process">
-      <div class="container">
-        <div class="section-header section-header--center reveal">
-          <span class="section__label" data-es="Proceso" data-en="Process">Proceso</span>
-          <h2 class="section__title" data-es="De la idea a la historia final." data-en="From idea to final story.">De la idea a la historia final.</h2>
-          <p class="section__subtitle" data-es="Cada proyecto sigue un flujo de trabajo que garantiza calidad narrativa y visual." data-en="Every project follows a workflow that ensures narrative and visual quality.">Cada proyecto sigue un flujo de trabajo que garantiza calidad narrativa y visual.</p>
+    <!-- SOBRE MI Y FLUJO DE TRABAJO -->
+    <section class="section reveal" id="perfil" aria-labelledby="h-perfil">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="h-perfil">Perfil<sup>05</sup></h2>
+          <p class="section-note" id="profile-note">Cómo trabajo entre la cámara, el montaje y la fotografía fija.</p>
         </div>
 
-        <div class="process-timeline reveal">
-          <!-- Step 1 -->
-          <div class="process-step">
-            <div class="process-step__icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </div>
-            <span class="process-step__number">01</span>
-            <h3 class="process-step__title" data-es="Investigación" data-en="Research">Investigación</h3>
-            <p class="process-step__desc" data-es="Explorar el tema, entender el contexto y planificar el enfoque narrativo." data-en="Explore the topic, understand the context and plan the narrative approach.">Explorar el tema, entender el contexto y planificar el enfoque narrativo.</p>
+        <div class="about-grid">
+          <div>
+            <p class="about-lead" id="about-lead">
+              Trabajo entre el rodaje y la isla de edición: pienso cada plano desde cómo va a cortar después y cada corte desde lo que la historia necesita respirar.
+            </p>
+            <p class="about-body" id="about-body">
+              [Placeholder para personalizar con tu voz] Me interesa participar en proyectos donde la narrativa visual y el ritmo tengan peso propio: desde videoclips y sesiones musicales hasta documentales, cortometrajes, rodajes de ficción y registros documentales de casamientos o eventos.
+            </p>
           </div>
 
-          <!-- Step 2 -->
-          <div class="process-step">
-            <div class="process-step__icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-                <polyline points="10 9 9 9 8 9"></polyline>
-              </svg>
-            </div>
-            <span class="process-step__number">02</span>
-            <h3 class="process-step__title" data-es="Producción" data-en="Production">Producción</h3>
-            <p class="process-step__desc" data-es="Organizar recursos, equipo y logística para la captura." data-en="Organize resources, equipment and logistics for capture.">Organizar recursos, equipo y logística para la captura.</p>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="process-step">
-            <div class="process-step__icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="23 7 16 12 23 17 23 7"></polygon>
-                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
-              </svg>
-            </div>
-            <span class="process-step__number">03</span>
-            <h3 class="process-step__title" data-es="Registro en Campo" data-en="Field Recording">Registro en Campo</h3>
-            <p class="process-step__desc" data-es="Capturar el material visual y sonoro en el lugar de los hechos." data-en="Capture visual and audio material on location.">Capturar el material visual y sonoro en el lugar de los hechos.</p>
-          </div>
-
-          <!-- Step 4 -->
-          <div class="process-step">
-            <div class="process-step__icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 20h9"></path>
-                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-              </svg>
-            </div>
-            <span class="process-step__number">04</span>
-            <h3 class="process-step__title" data-es="Edición" data-en="Editing">Edición</h3>
-            <p class="process-step__desc" data-es="Seleccionar, cortar y dar forma a la narrativa visual y sonora." data-en="Select, cut and shape the visual and audio narrative.">Seleccionar, cortar y dar forma a la narrativa visual y sonora.</p>
-          </div>
-
-          <!-- Step 5 -->
-          <div class="process-step">
-            <div class="process-step__icon">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-            </div>
-            <span class="process-step__number">05</span>
-            <h3 class="process-step__title" data-es="Storytelling Final" data-en="Final Storytelling">Storytelling Final</h3>
-            <p class="process-step__desc" data-es="Entregar una historia completa, pulida y lista para su audiencia." data-en="Deliver a complete, polished story ready for its audience.">Entregar una historia completa, pulida y lista para su audiencia.</p>
+          <div class="panel-stack">
+            <div class="panel-back" aria-hidden="true"></div>
+            <dl class="tools-table" id="tools-table">
+              <div class="tools-row">
+                <dt>Edición y color</dt>
+                <dd>DaVinci Resolve (montaje, conformado, corrección de color)</dd>
+              </div>
+              <div class="tools-row">
+                <dt>Sonido</dt>
+                <dd>Adobe Audition (limpieza de diálogos, mezcla y diseño sonoro)</dd>
+              </div>
+              <div class="tools-row">
+                <dt>Fotografía</dt>
+                <dd>Adobe Lightroom (selección, revelado y color consistente por serie)</dd>
+              </div>
+              <div class="tools-row">
+                <dt>Gráfica</dt>
+                <dd>Adobe Illustrator (títulos, placas, créditos y piezas gráficas)</dd>
+              </div>
+              <div class="tools-row">
+                <dt>Disponibilidad</dt>
+                <dd>Proyectos freelance, productoras, artistas y cobertura de eventos</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========== SKILLS & TOOLS ========== -->
-    <section class="section section--alt" id="skills">
-      <div class="container">
-        <div class="section-header section-header--center reveal">
-          <span class="section__label" data-es="Herramientas y Habilidades" data-en="Skills & Tools">Herramientas y Habilidades</span>
-          <h2 class="section__title" data-es="Las herramientas que dan vida a las historias." data-en="The tools that bring stories to life.">Las herramientas que dan vida a las historias.</h2>
-        </div>
-
-        <div class="skills-grid">
-          <!-- DaVinci Resolve -->
-          <div class="skill-card reveal reveal--delay-1">
-            <div class="skill-card__icon">🎬</div>
-            <div class="skill-card__info">
-              <h3 class="skill-card__name">DaVinci Resolve</h3>
-              <p class="skill-card__category" data-es="Edición y Colorización" data-en="Editing & Color Grading">Edición y Colorización</p>
-            </div>
+    <!-- CONTACTO EN BANDA CONTRASTADA -->
+    <section class="band-contrast" id="contacto" aria-labelledby="h-contacto">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div>
+            <p class="eyebrow">Contacto directo</p>
+            <h2 class="contact-title" id="h-contacto"><span id="contact-headline">Trabajemos juntos</span><span class="dot">.</span></h2>
+            <p class="contact-copy" id="contact-copy">
+              Si tenés un videoclip, documental, cortometraje, rodaje o evento en puerta y buscás edición, cámara o fotografía, escribime directo.
+            </p>
           </div>
 
-          <!-- Lightroom -->
-          <div class="skill-card reveal reveal--delay-2">
-            <div class="skill-card__icon">📷</div>
-            <div class="skill-card__info">
-              <h3 class="skill-card__name">Adobe Lightroom</h3>
-              <p class="skill-card__category" data-es="Revelado Fotográfico" data-en="Photo Editing">Revelado Fotográfico</p>
-            </div>
-          </div>
-
-          <!-- Premiere Pro -->
-          <div class="skill-card reveal reveal--delay-3">
-            <div class="skill-card__icon">🎞️</div>
-            <div class="skill-card__info">
-              <h3 class="skill-card__name">Adobe Premiere Pro</h3>
-              <p class="skill-card__category" data-es="Edición de Video" data-en="Video Editing">Edición de Video</p>
-            </div>
-          </div>
-
-          <!-- Illustrator -->
-          <div class="skill-card reveal reveal--delay-4">
-            <div class="skill-card__icon">✏️</div>
-            <div class="skill-card__info">
-              <h3 class="skill-card__name">Adobe Illustrator</h3>
-              <p class="skill-card__category" data-es="Diseño Gráfico" data-en="Graphic Design">Diseño Gráfico</p>
-            </div>
-          </div>
-
-          <!-- Audition -->
-          <div class="skill-card reveal reveal--delay-5">
-            <div class="skill-card__icon">🎙️</div>
-            <div class="skill-card__info">
-              <h3 class="skill-card__name">Adobe Audition</h3>
-              <p class="skill-card__category" data-es="Edición de Audio" data-en="Audio Editing">Edición de Audio</p>
-            </div>
-          </div>
-
-          <!-- Sony ZV-E10 -->
-          <div class="skill-card reveal reveal--delay-6">
-            <div class="skill-card__icon">📹</div>
-            <div class="skill-card__info">
-              <h3 class="skill-card__name">Sony ZV-E10</h3>
-              <p class="skill-card__category" data-es="Cámara Principal" data-en="Main Camera">Cámara Principal</p>
-            </div>
+          <div class="panel-stack panel-stack-dark">
+            <div class="panel-back" aria-hidden="true"></div>
+            <ul class="contact-links">
+              <li class="contact-email-row">
+                <a id="contact-email-link" href="mailto:hola@emiamorosi.com">
+                  <span id="contact-email-text">hola@emiamorosi.com</span>
+                </a>
+                <button type="button" class="copy-btn" id="copy-email-btn">Copiar mail</button>
+              </li>
+              <li>
+                <a id="contact-instagram" href="https://instagram.com/TU_USUARIO" target="_blank" rel="noopener">
+                  <span>Instagram</span>
+                  <span>↗</span>
+                </a>
+              </li>
+              <li>
+                <a id="contact-youtube" href="https://youtube.com/@TU_CANAL" target="_blank" rel="noopener">
+                  <span>YouTube</span>
+                  <span>↗</span>
+                </a>
+              </li>
+              <li>
+                <a id="contact-linkedin" href="https://linkedin.com/in/TU_PERFIL" target="_blank" rel="noopener">
+                  <span>LinkedIn</span>
+                  <span>↗</span>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
+
+        <footer class="footer-bottom">
+          <span>Emi Amorosi · Edición de video, Cámara y Fotografía</span>
+          <span>2026 · Publicado en GitHub Pages</span>
+        </footer>
       </div>
     </section>
-
-    <!-- ========== PROFESSIONAL VISION ========== -->
-    <section class="section" id="vision">
-      <div class="container">
-        <div class="vision__content reveal">
-          <span class="section__label" data-es="Visión Profesional" data-en="Professional Vision">Visión Profesional</span>
-          <div class="vision__accent-line"></div>
-          <blockquote class="vision__quote" data-es="Mi objetivo es documentar personas, eventos, experiencias y organizaciones a través de la narrativa audiovisual — construyendo un archivo visual de historias reales que inspiren, informen y conecten." data-en="My goal is to document people, events, experiences and organizations through audiovisual storytelling — building a visual archive of real stories that inspire, inform and connect.">Mi objetivo es documentar personas, eventos, experiencias y organizaciones a través de la narrativa audiovisual — construyendo un archivo visual de historias reales que inspiren, informen y conecten.</blockquote>
-          <p class="vision__body" data-es="Creo que cada persona, cada lugar y cada momento tiene una historia que merece ser contada con la misma dedicación y calidad que una producción profesional. Busco combinar la curiosidad periodística con la sensibilidad cinematográfica para crear contenido que trascienda." data-en="I believe every person, every place and every moment has a story that deserves to be told with the same dedication and quality as a professional production. I seek to combine journalistic curiosity with cinematic sensibility to create content that transcends.">Creo que cada persona, cada lugar y cada momento tiene una historia que merece ser contada con la misma dedicación y calidad que una producción profesional. Busco combinar la curiosidad periodística con la sensibilidad cinematográfica para crear contenido que trascienda.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== CONTACT ========== -->
-    <section class="section section--alt" id="contact">
-      <div class="container">
-        <div class="contact__content reveal">
-          <span class="section__label" data-es="Contacto" data-en="Contact">Contacto</span>
-          <h2 class="section__title" data-es="Trabajemos juntos." data-en="Let's work together.">Trabajemos juntos.</h2>
-          <p class="section__subtitle" style="margin-left:auto;margin-right:auto;" data-es="¿Tenés un proyecto, una historia o una idea? Me encantaría escucharla." data-en="Do you have a project, a story or an idea? I'd love to hear about it.">¿Tenés un proyecto, una historia o una idea? Me encantaría escucharla.</p>
-
-          <div class="contact__links">
-            <!-- LinkedIn -->
-            <a href="https://linkedin.com/in/emiamorosi" target="_blank" rel="noopener noreferrer" class="contact-link" id="contact-linkedin">
-              <svg class="contact-link__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                <rect x="2" y="9" width="4" height="12"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg>
-              <span>LinkedIn</span>
-            </a>
-
-            <!-- Email -->
-            <a href="mailto:emi@example.com" class="contact-link" id="contact-email">
-              <svg class="contact-link__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              <span>Email</span>
-            </a>
-
-            <!-- Instagram -->
-            <a href="https://instagram.com/emiamorosi" target="_blank" rel="noopener noreferrer" class="contact-link" id="contact-instagram">
-              <svg class="contact-link__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-              <span>Instagram</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- ========== FOOTER ========== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <p data-es="© 2025 Emi Amorosi. Todos los derechos reservados." data-en="© 2025 Emi Amorosi. All rights reserved.">© 2025 Emi Amorosi. Todos los derechos reservados.</p>
-        <div class="footer__links">
-          <a href="#hero" class="footer__link" data-es="Inicio" data-en="Home">Inicio</a>
-          <a href="#projects" class="footer__link" data-es="Proyectos" data-en="Projects">Proyectos</a>
-          <a href="#contact" class="footer__link" data-es="Contacto" data-en="Contact">Contacto</a>
+  <!-- PREVIEW FLOTANTE PARA EL INDICE EN DESKTOP -->
+  <div class="cursor-preview" id="cursor-preview" aria-hidden="true">
+    <img src="" alt="">
+  </div>
+
+  <!-- MODAL DE CASO AUDIOVISUAL (?project=slug) -->
+  <dialog class="modal" id="case-modal" aria-labelledby="case-title">
+    <div class="modal-shell">
+      <header class="modal-head">
+        <span class="eyebrow" id="case-eyebrow">CUADRO 01</span>
+        <div class="modal-actions">
+          <button type="button" class="modal-icon-btn" id="case-close" aria-label="Cerrar proyecto" title="Cerrar [Esc]">✕</button>
+        </div>
+      </header>
+
+      <div class="modal-body">
+        <h2 class="modal-title" id="case-title">Título del proyecto</h2>
+
+        <div class="modal-stage" id="case-stage"></div>
+
+        <div class="case-grid">
+          <div class="case-block">
+            <h3>Mi rol</h3>
+            <p id="case-role"></p>
+          </div>
+          <div class="case-block">
+            <h3>Contexto / Cliente</h3>
+            <p id="case-client"></p>
+          </div>
+          <div class="case-block">
+            <h3>Cómo lo trabajé</h3>
+            <p id="case-process"></p>
+          </div>
+          <div class="case-block">
+            <h3>Resultado / Estado</h3>
+            <p id="case-result"></p>
+          </div>
+          <div class="case-block">
+            <h3>Herramientas</h3>
+            <ul class="case-tools" id="case-tools"></ul>
+          </div>
+          <div class="case-block" id="case-external-wrap" hidden>
+            <h3>Pieza publicada</h3>
+            <p><a id="case-external-link" href="#" target="_blank" rel="noopener">Ver enlace externo ↗</a></p>
+          </div>
         </div>
       </div>
-    </div>
-  </footer>
 
-  <script src="js/main.js"></script>
+      <footer class="modal-foot">
+        <button type="button" class="modal-btn" id="case-prev">← Anterior</button>
+        <button type="button" class="modal-btn" id="case-next">Siguiente →</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- MODAL DE ALBUM FOTOGRAFICO (?album=slug) -->
+  <dialog class="modal modal-sized" id="photo-modal" aria-labelledby="photo-modal-title">
+    <div class="modal-shell">
+      <header class="modal-head">
+        <span class="eyebrow" id="photo-eyebrow">ÁLBUM 01</span>
+        <div class="modal-actions">
+          <button type="button" class="modal-icon-btn" id="photo-close" aria-label="Cerrar álbum" title="Cerrar [Esc]">✕</button>
+        </div>
+      </header>
+
+      <div class="modal-body" id="photo-modal-body">
+        <div class="album-intro">
+          <h2 class="modal-title" id="photo-modal-title">Álbum fotográfico</h2>
+          <p class="section-note" id="photo-modal-desc" style="margin-top:8px;"></p>
+          <p class="photo-specs" id="photo-modal-specs" style="margin-top:8px; padding:0;"></p>
+        </div>
+
+        <!-- Galeria limpia del album (solo imagenes) -->
+        <div class="album-gallery" id="album-gallery"></div>
+      </div>
+
+      <footer class="modal-foot">
+        <button type="button" class="modal-btn" id="photo-prev">← Álbum anterior</button>
+        <button type="button" class="modal-btn" id="photo-next">Álbum siguiente →</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- VISOR DE FOTO INDIVIDUAL DEL MISMO TAMAÑO QUE EL ALBUM -->
+  <dialog class="modal modal-sized modal-lightbox" id="lightbox-modal" aria-label="Visor de fotografía">
+    <div class="lightbox-frame">
+      <button type="button" class="glass-circle lightbox-close" id="lightbox-close" aria-label="Cerrar foto" title="Cerrar [Esc]">✕</button>
+      <button type="button" class="glass-circle lightbox-arrow lightbox-prev" id="lightbox-prev" aria-label="Foto anterior" title="Foto anterior">‹</button>
+      <img id="lightbox-img" src="" alt="">
+      <button type="button" class="glass-circle lightbox-arrow lightbox-next" id="lightbox-next" aria-label="Foto siguiente" title="Foto siguiente">›</button>
+    </div>
+  </dialog>
+
+  <script src="data/cases.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

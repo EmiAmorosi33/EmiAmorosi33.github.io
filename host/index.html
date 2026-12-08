@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Host · Editor visual de Emi Amorosi</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="host.css">
+</head>
+<body class="host-body">
+  <header class="host-topbar">
+    <div class="host-topbar-inner">
+      <div class="host-brand-wrap">
+        <a class="brand" href="../index.html">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Emi Amorosi</span>
+        </a>
+        <span class="host-badge mono">/host</span>
+        <span class="host-status mono" id="host-status">Listo</span>
+      </div>
+
+      <nav class="host-tabs" id="host-tabs" aria-label="Secciones editables">
+        <button type="button" class="host-tab" data-tab="perfil" aria-selected="true">Textos y Perfil</button>
+        <button type="button" class="host-tab" data-tab="contacto" aria-selected="false">Contacto y CV</button>
+        <button type="button" class="host-tab" data-tab="reel" aria-selected="false">Showreel</button>
+        <button type="button" class="host-tab" data-tab="trabajos" aria-selected="false">Trabajos</button>
+        <button type="button" class="host-tab" data-tab="fotografia" aria-selected="false">Fotografía</button>
+        <button type="button" class="host-tab" data-tab="publicar" aria-selected="false">Publicar</button>
+      </nav>
+
+      <div class="host-actions">
+        <button type="button" class="host-btn" id="btn-download-js" title="Descargar data/cases.js para respaldo o uso local">
+          Descargar cases.js
+        </button>
+        <button type="button" class="host-btn host-btn-accent" id="btn-publish-top">
+          Publicar
+        </button>
+        <button
+          type="button"
+          class="theme-btn host-theme-btn"
+          id="host-theme-toggle"
+          aria-pressed="false"
+          aria-label="Cambiar entre Mesa de luz y Cuarto oscuro"
+          title="Cambiar entre Mesa de luz y Cuarto oscuro"
+        >
+          <span class="theme-icons" aria-hidden="true">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="host-workspace">
+    <!-- PANEL IZQUIERDO: FORMULARIO VISUAL -->
+    <section class="host-editor" aria-label="Editor de contenido">
+      <div class="host-notice" id="file-protocol-warning" hidden>
+        Estás abriendo <code>host/index.html</code> directo desde el disco (<code>file://</code>). Para ver la vista previa en vivo, abrilo desde GitHub Pages o ejecutando <code>python3 -m http.server 8000 --directory site</code>.
+      </div>
+
+      <!-- TAB 1: TEXTOS Y PERFIL -->
+      <div class="host-panel" data-panel="perfil">
+        <div class="host-card">
+          <div class="host-card-head">
+            <h2>Portada (Hero)</h2>
+            <button type="button" class="host-mini-btn" data-scroll-preview="inicio">Ver en vivo ↗</button>
+          </div>
+          <label class="field">
+            <span>Etiqueta superior</span>
+            <input type="text" id="inp-hero-eyebrow">
+          </label>
+          <label class="field">
+            <span>Tu nombre o firma</span>
+            <input type="text" id="inp-hero-name">
+          </label>
+          <label class="field">
+            <span>Bajada principal</span>
+            <textarea rows="3" id="inp-hero-lead"></textarea>
+          </label>
+          <div class="field-group">
+            <span class="field-label">3 columnas debajo de los botones</span>
+            <div id="hero-specs-list" class="stack-list"></div>
+          </div>
+        </div>
+
+        <div class="host-card">
+          <div class="host-card-head">
+            <h2>Sección Perfil</h2>
+            <button type="button" class="host-mini-btn" data-scroll-preview="perfil">Ver en vivo ↗</button>
+          </div>
+          <label class="field">
+            <span>Frase destacada</span>
+            <textarea rows="3" id="inp-profile-lead"></textarea>
+          </label>
+          <label class="field">
+            <span>Texto personal</span>
+            <textarea rows="4" id="inp-profile-body"></textarea>
+          </label>
+          <label class="field">
+            <span>Subtítulo derecho de Perfil</span>
+            <input type="text" id="inp-note-perfil">
+          </label>
+          <div class="field-group">
+            <div class="field-group-head">
+              <span class="field-label">Herramientas y disponibilidad</span>
+              <button type="button" class="host-mini-btn" id="btn-add-tool">+ Agregar fila</button>
+            </div>
+            <div id="profile-tools-list" class="stack-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CONTACTO Y CV -->
+      <div class="host-panel" data-panel="contacto" hidden>
+        <div class="host-card">
+          <div class="host-card-head">
+            <h2>Banda de contacto</h2>
+            <button type="button" class="host-mini-btn" data-scroll-preview="contacto">Ver en vivo ↗</button>
+          </div>
+          <label class="field">
+            <span>Titular grande</span>
+            <input type="text" id="inp-contact-headline">
+          </label>
+          <label class="field">
+            <span>Texto breve</span>
+            <textarea rows="3" id="inp-contact-copy"></textarea>
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="inp-contact-email" placeholder="tu@email.com">
+          </label>
+          <label class="field">
+            <span>Instagram (URL completa)</span>
+            <input type="url" id="inp-contact-instagram" placeholder="https://instagram.com/...">
+          </label>
+          <label class="field">
+            <span>YouTube (URL completa)</span>
+            <input type="url" id="inp-contact-youtube" placeholder="https://youtube.com/@...">
+          </label>
+          <label class="field">
+            <span>LinkedIn (URL completa)</span>
+            <input type="url" id="inp-contact-linkedin" placeholder="https://linkedin.com/in/...">
+          </label>
+        </div>
+
+        <div class="host-card">
+          <h2>Currículum Vitae (PDF)</h2>
+          <p class="host-help">Archivo actual: <code id="cv-current-path">assets/cv-emi-amorosi.pdf</code></p>
+          <label class="upload-zone">
+            <input type="file" id="inp-cv-file" accept="application/pdf">
+            <span>Seleccionar nuevo PDF para reemplazar el CV</span>
+          </label>
+          <p class="host-help" id="cv-upload-status"></p>
+        </div>
+      </div>
+
+      <!-- TAB 3: SHOWREEL -->
+      <div class="host-panel" data-panel="reel" hidden>
+        <div class="host-card">
+          <div class="host-card-head">
+            <h2>Showreel principal</h2>
+            <button type="button" class="host-mini-btn" id="btn-scroll-reel" data-scroll-preview="reel">Ver en vivo ↗</button>
+          </div>
+          <label class="toggle-row">
+            <span class="toggle-copy">
+              <strong>Mostrar sección Showreel</strong>
+              <small id="reel-visible-hint">Visible en el portafolio y en la barra superior.</small>
+            </span>
+            <input type="checkbox" class="toggle-switch" id="inp-reel-visible" checked>
+          </label>
+          <div id="reel-fields" class="stack-fields">
+            <label class="field">
+              <span>Nota derecha de sección</span>
+              <input type="text" id="inp-note-reel">
+            </label>
+            <label class="field">
+              <span>Título del Showreel</span>
+              <input type="text" id="inp-reel-title">
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>Año</span>
+                <input type="text" id="inp-reel-year">
+              </label>
+              <label class="field">
+                <span>Duración</span>
+                <input type="text" id="inp-reel-duration">
+              </label>
+            </div>
+            <label class="field">
+              <span>Rol</span>
+              <input type="text" id="inp-reel-role">
+            </label>
+            <label class="field">
+              <span>Link de YouTube o Vimeo</span>
+              <input type="url" id="inp-reel-video" placeholder="https://www.youtube.com/watch?v=...">
+              <small class="field-hint" id="reel-video-hint"></small>
+            </label>
+            <label class="field">
+              <span>Descripción / Cómo lo trabajé</span>
+              <textarea rows="3" id="inp-reel-process"></textarea>
+            </label>
+            <label class="field">
+              <span>Herramientas (separadas por coma)</span>
+              <input type="text" id="inp-reel-tools">
+            </label>
+            <label class="field">
+              <span>Resultado / Nota</span>
+              <input type="text" id="inp-reel-result">
+            </label>
+            <div class="field">
+              <span>Miniatura / Fotograma de portada</span>
+              <div class="media-preview-row">
+                <img id="reel-thumb-preview" src="../assets/placeholders/reel.svg" alt="">
+                <label class="host-mini-btn upload-inline">
+                  <input type="file" id="inp-reel-thumb-file" accept="image/*">
+                  Subir imagen (WebP)
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: TRABAJOS -->
+      <div class="host-panel" data-panel="trabajos" hidden>
+        <div class="host-card">
+          <div class="host-card-head">
+            <h2>Trabajos audiovisuales</h2>
+            <div class="host-inline-btns">
+              <button type="button" class="host-mini-btn" data-scroll-preview="trabajos">Ver en vivo ↗</button>
+              <button type="button" class="host-btn host-btn-accent" id="btn-add-project">+ Nuevo trabajo</button>
+            </div>
+          </div>
+          <label class="field">
+            <span>Nota derecha de sección Trabajos</span>
+            <input type="text" id="inp-note-trabajos">
+          </label>
+          <div id="projects-selector" class="item-pills"></div>
+        </div>
+
+        <div class="host-card" id="project-editor-card">
+          <div class="host-card-head">
+            <h2 id="proj-editor-heading">Editando trabajo</h2>
+            <div class="host-inline-btns">
+              <button type="button" class="host-mini-btn" id="btn-proj-up" title="Mover arriba">↑</button>
+              <button type="button" class="host-mini-btn" id="btn-proj-down" title="Mover abajo">↓</button>
+              <button type="button" class="host-mini-btn host-danger" id="btn-proj-del">Eliminar</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Título del proyecto</span>
+            <input type="text" id="inp-proj-title">
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Género / Categoría</span>
+              <input type="text" id="inp-proj-genre" placeholder="Videoclip, Documental...">
+            </label>
+            <label class="field">
+              <span>Año</span>
+              <input type="text" id="inp-proj-year">
+            </label>
+            <label class="field">
+              <span>Duración</span>
+              <input type="text" id="inp-proj-duration">
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Mi rol</span>
+            <input type="text" id="inp-proj-role" placeholder="Edición · Cámara · Color">
+          </label>
+
+          <div class="field-group">
+            <span class="field-label">Filtros donde aparece</span>
+            <div class="check-pills" id="proj-filters-checks"></div>
+          </div>
+
+          <label class="field">
+            <span>Link de YouTube o Vimeo</span>
+            <input type="url" id="inp-proj-video" placeholder="https://www.youtube.com/watch?v=...">
+            <small class="field-hint" id="proj-video-hint"></small>
+          </label>
+
+          <label class="field">
+            <span>Cliente / Contexto</span>
+            <input type="text" id="inp-proj-client">
+          </label>
+
+          <label class="field">
+            <span>Cómo lo trabajé</span>
+            <textarea rows="3" id="inp-proj-process"></textarea>
+          </label>
+
+          <label class="field">
+            <span>Herramientas (separadas por coma)</span>
+            <input type="text" id="inp-proj-tools">
+          </label>
+
+          <label class="field">
+            <span>Resultado / Estado</span>
+            <input type="text" id="inp-proj-result">
+          </label>
+
+          <label class="field">
+            <span>Enlace externo opcional (si querés linkear aparte)</span>
+            <input type="url" id="inp-proj-external" placeholder="https://...">
+          </label>
+
+          <div class="field">
+            <span>Fotograma / Miniatura</span>
+            <div class="media-preview-row">
+              <img id="proj-thumb-preview" src="../assets/placeholders/videoclip-01.svg" alt="">
+              <label class="host-mini-btn upload-inline">
+                <input type="file" id="inp-proj-thumb-file" accept="image/*">
+                Subir imagen (WebP)
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: FOTOGRAFIA -->
+      <div class="host-panel" data-panel="fotografia" hidden>
+        <div class="host-card">
+          <div class="host-card-head">
+            <h2>Álbumes de fotografía</h2>
+            <div class="host-inline-btns">
+              <button type="button" class="host-mini-btn" data-scroll-preview="fotografia">Ver en vivo ↗</button>
+              <button type="button" class="host-btn host-btn-accent" id="btn-add-album">+ Nuevo álbum</button>
+            </div>
+          </div>
+          <label class="field">
+            <span>Nota derecha de sección Fotografía</span>
+            <input type="text" id="inp-note-fotografia">
+          </label>
+          <div id="albums-selector" class="item-pills"></div>
+        </div>
+
+        <div class="host-card" id="album-editor-card">
+          <div class="host-card-head">
+            <h2 id="album-editor-heading">Editando álbum</h2>
+            <div class="host-inline-btns">
+              <button type="button" class="host-mini-btn" id="btn-album-up" title="Mover arriba">↑</button>
+              <button type="button" class="host-mini-btn" id="btn-album-down" title="Mover abajo">↓</button>
+              <button type="button" class="host-mini-btn host-danger" id="btn-album-del">Eliminar</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Título del álbum</span>
+            <input type="text" id="inp-album-title">
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Categoría</span>
+              <input type="text" id="inp-album-category">
+            </label>
+            <label class="field">
+              <span>Año</span>
+              <input type="text" id="inp-album-year">
+            </label>
+            <label class="field">
+              <span>Proporción</span>
+              <select id="inp-album-aspect">
+                <option value="3/2">Horizontal (3:2)</option>
+                <option value="4/5">Vertical (4:5)</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Ficha técnica corta</span>
+            <input type="text" id="inp-album-specs" placeholder="35mm / Digital · Luz natural · Lightroom">
+          </label>
+
+          <label class="field">
+            <span>Descripción del álbum</span>
+            <textarea rows="3" id="inp-album-desc"></textarea>
+          </label>
+
+          <div class="field-group">
+            <div class="field-group-head">
+              <span class="field-label">Fotos del álbum (se optimizan a WebP automáticamente)</span>
+              <label class="host-mini-btn upload-inline">
+                <input type="file" id="inp-album-photos-file" accept="image/*" multiple>
+                + Agregar fotos
+              </label>
+            </div>
+            <div id="album-photos-list" class="album-editor-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: PUBLICAR EN GITHUB -->
+      <div class="host-panel" data-panel="publicar" hidden>
+        <div class="host-card">
+          <h2>Publicar directo en GitHub Pages</h2>
+          <p class="host-help">
+            Tu token se guarda <strong>únicamente en este navegador</strong> (<code>localStorage</code>) y nunca se sube al repositorio.
+          </p>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Usuario / Owner de GitHub</span>
+              <input type="text" id="inp-gh-owner" placeholder="tuusuario">
+            </label>
+            <label class="field">
+              <span>Repositorio</span>
+              <input type="text" id="inp-gh-repo" placeholder="tuusuario.github.io">
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Rama (Branch)</span>
+              <input type="text" id="inp-gh-branch" placeholder="main">
+            </label>
+            <label class="field">
+              <span>Carpeta base (vacío si está en raíz)</span>
+              <input type="text" id="inp-gh-base" placeholder="">
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Fine-Grained Personal Access Token</span>
+            <div class="token-row">
+              <input type="password" id="inp-gh-token" placeholder="github_pat_...">
+              <button type="button" class="host-mini-btn" id="btn-toggle-token">Ver</button>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Mensaje del commit</span>
+            <input type="text" id="inp-gh-message" value="Actualiza contenido desde /host">
+          </label>
+
+          <div class="host-inline-btns" style="margin-top:6px;">
+            <button type="button" class="host-btn" id="btn-test-gh">Probar conexión</button>
+            <button type="button" class="host-btn host-btn-accent" id="btn-publish-main">Publicar cambios en GitHub</button>
+            <button type="button" class="host-mini-btn host-danger" id="btn-reset-draft">Descartar borrador local</button>
+          </div>
+
+          <p class="host-log mono" id="publish-log"></p>
+        </div>
+
+        <div class="host-card">
+          <h2>Cómo crear el Token en 1 minuto</h2>
+          <ol class="host-steps">
+            <li>Entrá en GitHub a <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>.</li>
+            <li>Tocá <strong>Generate new token</strong> y elegí vencimiento (ej. 1 año).</li>
+            <li>En <strong>Repository access</strong>, elegí <strong>Only select repositories</strong> y marcá únicamente el repo de tu portafolio.</li>
+            <li>En <strong>Permissions → Repository permissions</strong>, poné <strong>Contents: Read and write</strong>.</li>
+            <li>Generá el token, pegalo arriba y tocá <strong>Probar conexión</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL DERECHO: VISTA PREVIA EN VIVO -->
+    <section class="host-preview" aria-label="Vista previa en vivo">
+      <div class="preview-toolbar">
+        <div class="host-inline-btns">
+          <button type="button" class="host-mini-btn" id="btn-prev-desktop" aria-pressed="true">Escritorio</button>
+          <button type="button" class="host-mini-btn" id="btn-prev-mobile" aria-pressed="false">Celular (390px)</button>
+        </div>
+        <a class="host-mini-btn" href="../index.html" target="_blank" rel="noopener">Abrir sitio completo ↗</a>
+      </div>
+
+      <div class="preview-stage" id="preview-stage" data-device="desktop">
+        <iframe id="preview-frame" src="../index.html" title="Vista previa en vivo del portafolio"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <script src="../data/cases.js"></script>
+  <script src="host.js"></script>
+</body>
+</html>

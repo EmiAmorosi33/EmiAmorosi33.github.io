@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1200" width="960" height="1200">
+  <defs>
+    <radialGradient id="gp-foto-retrato" cx="68%" cy="28%" r="82%">
+      <stop offset="0%" stop-color="#9e7758" stop-opacity="0.78"/>
+      <stop offset="55%" stop-color="#35302c"/>
+      <stop offset="100%" stop-color="#22201e"/>
+    </radialGradient>
+    <radialGradient id="gp2-foto-retrato" cx="24%" cy="76%" r="65%">
+      <stop offset="0%" stop-color="#e57a35" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="1200" fill="url(#gp-foto-retrato)"/>
+  <rect width="960" height="1200" fill="url(#gp2-foto-retrato)"/>
+  <text x="44" y="56" fill="#e57a35" fill-opacity="0.92" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing="2">SERIE 03 // RETRATO EDITORIAL</text>
+  <text x="916" y="56" text-anchor="end" fill="#a1a298" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">EXP · 01</text>
+  <circle cx="480" cy="600" r="76" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
+  <line x1="468" y1="600" x2="492" y2="600" stroke="#e57a35" stroke-width="1.5"/>
+  <line x1="480" y1="588" x2="480" y2="612" stroke="#e57a35" stroke-width="1.5"/>
+  <text x="480" y="714" text-anchor="middle" fill="#ecece6" fill-opacity="0.76" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing="1">[PLACEHOLDER · REEMPLAZAR POR FOTO WEBP]</text>
+  <text x="44" y="1160" fill="#a1a298" fill-opacity="0.82" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1">ESTUDIO / EXTERIOR · 50MM</text>
+</svg>

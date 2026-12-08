@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <radialGradient id="gp-foto-casamiento" cx="68%" cy="28%" r="82%">
+      <stop offset="0%" stop-color="#d49a6a" stop-opacity="0.78"/>
+      <stop offset="55%" stop-color="#453b34"/>
+      <stop offset="100%" stop-color="#22201e"/>
+    </radialGradient>
+    <radialGradient id="gp2-foto-casamiento" cx="24%" cy="76%" r="65%">
+      <stop offset="0%" stop-color="#e57a35" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#gp-foto-casamiento)"/>
+  <rect width="1200" height="800" fill="url(#gp2-foto-casamiento)"/>
+  <text x="44" y="56" fill="#e57a35" fill-opacity="0.92" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing="2">SERIE 02 // CASAMIENTOS Y EVENTOS</text>
+  <text x="1156" y="56" text-anchor="end" fill="#a1a298" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">EXP · 01</text>
+  <circle cx="600" cy="400" r="76" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
+  <line x1="588" y1="400" x2="612" y2="400" stroke="#e57a35" stroke-width="1.5"/>
+  <line x1="600" y1="388" x2="600" y2="412" stroke="#e57a35" stroke-width="1.5"/>
+  <text x="600" y="514" text-anchor="middle" fill="#ecece6" fill-opacity="0.76" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing="1">[PLACEHOLDER · REEMPLAZAR POR FOTO WEBP]</text>
+  <text x="44" y="760" fill="#a1a298" fill-opacity="0.82" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1">COBERTURA DOCUMENTAL · REVELADO</text>
+</svg>
