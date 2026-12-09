@@ -3,6 +3,7 @@
   if (!BASE_DATA) return;
 
   const DRAFT_KEY = "ea-host-draft-v1";
+  const LAST_PUBLISHED_KEY = "ea-host-last-published-v1";
   const GH_CFG_KEY = "ea-gh-cfg-v1";
   const GH_TOKEN_KEY = "ea-gh-token-v1";
 
@@ -46,19 +47,70 @@
     }
   }
 
+  function isValidPortfolioData(parsed) {
+    return Boolean(parsed && parsed.hero && Array.isArray(parsed.projects) && Array.isArray(parsed.photoSeries));
+  }
+
+  function decodeBase64Utf8(b64) {
+    const clean = String(b64 || "").replace(/\s+/g, "");
+    const bin = atob(clean);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i += 1) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+
+  function parseCasesJs(source) {
+    const match = String(source || "").match(/window\.PORTFOLIO_DATA\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
+    if (!match) return null;
+    try {
+      const parsed = JSON.parse(match[1]);
+      return isValidPortfolioData(parsed) ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function loadRecentPublished() {
+    try {
+      const raw = localStorage.getItem(LAST_PUBLISHED_KEY);
+      if (!raw) return null;
+      const entry = JSON.parse(raw);
+      if (!entry || !isValidPortfolioData(entry.data)) return null;
+      // Usar copia recien publicada durante 20 min para evitar que el cache CDN (max-age=600) muestre datos viejos
+      if (Date.now() - Number(entry.savedAt || 0) < 20 * 60 * 1000) {
+        return entry;
+      }
+    } catch {
+      /* noop */
+    }
+    return null;
+  }
+
+  let baseData = clone(BASE_DATA);
+  let hasUnsavedChanges = false;
+  let livePollSeq = 0;
+
   function loadInitialState() {
     try {
       const raw = localStorage.getItem(DRAFT_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.hero && Array.isArray(parsed.projects) && Array.isArray(parsed.photoSeries)) {
+        if (isValidPortfolioData(parsed)) {
+          hasUnsavedChanges = true;
           return parsed;
         }
       }
     } catch {
       /* Ignorar borrador invalido */
     }
-    return clone(BASE_DATA);
+    const recent = loadRecentPublished();
+    if (recent) {
+      baseData = clone(recent.data);
+      return clone(recent.data);
+    }
+    return clone(baseData);
   }
 
   let state = loadInitialState();
@@ -66,6 +118,8 @@
   let selectedAlbumIdx = 0;
   // Archivos subidos en sesion pendientes de commit: path -> { dataUrl, base64, sizeKb }
   const pendingFiles = new Map();
+  // Cache de vistas previas ya publicadas en esta sesion (evita imagenes rotas mientras GitHub Pages compila)
+  const sessionMediaCache = new Map();
 
   const statusEl = document.getElementById("host-status");
   const previewFrame = document.getElementById("preview-frame");
@@ -129,6 +183,9 @@
   let previewTimer = 0;
   function buildPreviewMediaMap() {
     const map = {};
+    sessionMediaCache.forEach((dataUrl, relPath) => {
+      map[relPath] = dataUrl;
+    });
     pendingFiles.forEach((fileObj, relPath) => {
       map[relPath] = fileObj.dataUrl;
     });
@@ -148,6 +205,7 @@
   }
 
   function markDirty() {
+    hasUnsavedChanges = true;
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
     } catch {
@@ -249,6 +307,8 @@
     if (!relPath) return "";
     const pending = pendingFiles.get(relPath);
     if (pending) return pending.dataUrl;
+    const cached = sessionMediaCache.get(relPath);
+    if (cached) return cached;
     if (/^(https?:|data:|blob:|\/)/.test(relPath)) return relPath;
     return `../${relPath}`;
   }
@@ -967,6 +1027,7 @@
 
   async function ghRequest(path, token, options = {}) {
     const res = await fetch(`https://api.github.com${path}`, {
+      cache: "no-store",
       ...options,
       headers: {
         Accept: "application/vnd.github+json",
@@ -1095,19 +1156,157 @@
         body: JSON.stringify({ sha: newCommit.sha })
       });
 
+      // Conservar previews en memoria durante esta sesion mientras GitHub Pages compila
+      pendingFiles.forEach((fileObj, relPath) => {
+        if (fileObj?.dataUrl) sessionMediaCache.set(relPath, fileObj.dataUrl);
+      });
       pendingFiles.clear();
+
+      const publishedSnapshot = clone(state);
+      const expectedJson = JSON.stringify(publishedSnapshot);
+      const shortSha = newCommit.sha.slice(0, 7);
+      baseData = publishedSnapshot;
+      hasUnsavedChanges = false;
       try {
         localStorage.removeItem(DRAFT_KEY);
+        localStorage.setItem(
+          LAST_PUBLISHED_KEY,
+          JSON.stringify({ sha: newCommit.sha, savedAt: Date.now(), data: publishedSnapshot })
+        );
       } catch {
         /* noop */
       }
-      setStatus("Publicado ✓");
+      setStatus("Guardado en GitHub ✓");
       if (publishLog) {
-        publishLog.textContent = `✓ Publicado (${newCommit.sha.slice(0, 7)}). GitHub Pages actualizará tu sitio en ~30 segundos.`;
+        publishLog.textContent = `✓ Guardado en GitHub (${shortSha}). Esperando que GitHub Pages compile el sitio (~30–60 s)...`;
       }
+      waitForLiveDeploy(expectedJson, shortSha);
     } catch (err) {
       setStatus("Error al publicar");
       if (publishLog) publishLog.textContent = `Error: ${err.message}`;
+    }
+  }
+
+  async function waitForLiveDeploy(expectedJson, shortSha) {
+    if (window.location.protocol === "file:") return;
+    const mySeq = ++livePollSeq;
+    for (let attempt = 1; attempt <= 24; attempt += 1) {
+      await new Promise((r) => window.setTimeout(r, 5000));
+      if (mySeq !== livePollSeq) return;
+      try {
+        const res = await fetch(`../data/cases.js?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) continue;
+        const parsed = parseCasesJs(await res.text());
+        if (parsed && JSON.stringify(parsed) === expectedJson) {
+          if (!hasUnsavedChanges) setStatus("Publicado y online ✓");
+          if (publishLog) {
+            publishLog.textContent = `✓ ¡Ya está online en tu portafolio! (commit ${shortSha}). Podés abrir o recargar el sitio.`;
+          }
+          return;
+        }
+      } catch {
+        /* seguir intentando */
+      }
+    }
+    if (mySeq === livePollSeq && publishLog) {
+      publishLog.textContent = `✓ Guardado en GitHub (${shortSha}). GitHub Pages puede demorar un poco más en refrescar el caché; tus cambios están seguros en GitHub.`;
+    }
+  }
+
+  function loadFreshScriptFallback() {
+    return new Promise((resolve) => {
+      const s = document.createElement("script");
+      s.src = `../data/cases.js?v=${Date.now()}`;
+      s.async = true;
+      s.onload = () => {
+        s.remove();
+        resolve(isValidPortfolioData(window.PORTFOLIO_DATA) ? clone(window.PORTFOLIO_DATA) : null);
+      };
+      s.onerror = () => {
+        s.remove();
+        resolve(null);
+      };
+      document.head.appendChild(s);
+    });
+  }
+
+  async function fetchLatestRemoteData() {
+    const owner = ownerInp?.value.trim();
+    const repo = repoInp?.value.trim();
+    const branch = branchInp?.value.trim() || "main";
+    const baseDir = (baseInp?.value.trim() || "").replace(/^\/+|\/+$/g, "");
+    const token = tokenInp?.value.trim();
+
+    // 1. Si hay token + repo configurados, leer directo de GitHub API (cero demora de CDN)
+    if (owner && repo && token) {
+      try {
+        const prefix = baseDir ? `${baseDir}/` : "";
+        const dataPath = `${prefix}data/cases.js`;
+        const fileRes = await ghRequest(
+          `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${dataPath}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`,
+          token
+        );
+        if (fileRes && fileRes.content) {
+          const decoded = decodeBase64Utf8(fileRes.content);
+          const parsed = parseCasesJs(decoded);
+          if (parsed) return { data: parsed, source: "github" };
+        }
+      } catch {
+        /* continuar con fallback HTTP */
+      }
+    }
+
+    // 2. Fallback: leer ../data/cases.js sin cache del navegador
+    if (window.location.protocol !== "file:") {
+      try {
+        const res = await fetch(`../data/cases.js?v=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const parsed = parseCasesJs(await res.text());
+          if (parsed) return { data: parsed, source: "site" };
+        }
+      } catch {
+        /* continuar con fallback script */
+      }
+      const scriptData = await loadFreshScriptFallback();
+      if (scriptData) return { data: scriptData, source: "site" };
+    }
+    return null;
+  }
+
+  async function syncRemoteOnStartup(forceReplace = false) {
+    const remote = await fetchLatestRemoteData();
+    if (!remote) return;
+
+    // Si hay una publicacion muy reciente y el CDN todavia sirve una copia vieja, no pisar con datos viejos
+    const recent = loadRecentPublished();
+    if (
+      !forceReplace &&
+      remote.source !== "github" &&
+      recent &&
+      JSON.stringify(remote.data) !== JSON.stringify(recent.data)
+    ) {
+      return;
+    }
+
+    baseData = clone(remote.data);
+    if (remote.source === "github") {
+      try {
+        localStorage.setItem(
+          LAST_PUBLISHED_KEY,
+          JSON.stringify({ sha: "sync", savedAt: Date.now(), data: baseData })
+        );
+      } catch {
+        /* noop */
+      }
+    }
+
+    if (forceReplace || (!hasUnsavedChanges && !localStorage.getItem(DRAFT_KEY))) {
+      state = clone(baseData);
+      selectedProjIdx = Math.min(selectedProjIdx, Math.max(0, state.projects.length - 1));
+      selectedAlbumIdx = Math.min(selectedAlbumIdx, Math.max(0, state.photoSeries.length - 1));
+      renderAllTabs();
+      sendPreviewNow();
+      setStatus(remote.source === "github" ? "Sincronizado con GitHub ✓" : "Listo");
     }
   }
 
@@ -1115,18 +1314,20 @@
   document.getElementById("btn-publish-main")?.addEventListener("click", publishToGitHub);
   document.getElementById("btn-publish-top")?.addEventListener("click", publishToGitHub);
 
-  document.getElementById("btn-reset-draft")?.addEventListener("click", () => {
+  document.getElementById("btn-reset-draft")?.addEventListener("click", async () => {
     try {
       localStorage.removeItem(DRAFT_KEY);
     } catch {
       /* noop */
     }
     pendingFiles.clear();
-    state = clone(BASE_DATA);
+    hasUnsavedChanges = false;
+    state = clone(baseData);
     renderAllTabs();
     sendPreviewNow();
     setStatus("Borrador descartado");
-    if (publishLog) publishLog.textContent = "Se restauraron los datos actualmente guardados en data/cases.js.";
+    if (publishLog) publishLog.textContent = "Se restauró la última versión publicada.";
+    await syncRemoteOnStartup(true);
   });
 
   function renderAllTabs() {
@@ -1142,4 +1343,5 @@
   if (localStorage.getItem(DRAFT_KEY)) {
     setStatus("Borrador local cargado");
   }
+  syncRemoteOnStartup(false);
 })();

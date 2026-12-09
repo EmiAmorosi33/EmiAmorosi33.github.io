@@ -8,6 +8,13 @@
     return previewMedia[src] || src;
   }
 
+  function normalizeExternalUrl(raw) {
+    const url = String(raw || "").trim();
+    if (!url) return "";
+    if (/^(https?:\/\/|mailto:|tel:|\/|#)/i.test(url)) return url;
+    return `https://${url}`;
+  }
+
   function isShowreelVisible() {
     return DATA?.showreel?.visible !== false;
   }
@@ -334,7 +341,8 @@
 
     Object.entries(socialMap).forEach(([id, url]) => {
       const el = document.getElementById(id);
-      if (el && url) el.href = url;
+      const norm = normalizeExternalUrl(url);
+      if (el && norm) el.href = norm;
     });
   }
 
@@ -809,9 +817,10 @@
 
     const extWrap = document.getElementById("case-external-wrap");
     const extLink = document.getElementById("case-external-link");
-    if (item.externalUrl) {
+    const extUrl = normalizeExternalUrl(item.externalUrl);
+    if (extUrl) {
       extWrap.hidden = false;
-      extLink.href = item.externalUrl;
+      extLink.href = extUrl;
     } else {
       extWrap.hidden = true;
       extLink.href = "#";
@@ -1069,4 +1078,25 @@
   const initialAlbum = params.get("album") || params.get("serie");
   if (initialProject) openProjectBySlug(initialProject);
   else if (initialAlbum) openPhotoSerie(initialAlbum);
+
+  // Evitar cache viejo de GitHub Pages (max-age=600) recargando data/cases.js sin cache en segundo plano
+  if (window.location.protocol !== "file:" && window.self === window.top) {
+    const freshScript = document.createElement("script");
+    freshScript.src = `data/cases.js?v=${Date.now()}`;
+    freshScript.async = true;
+    freshScript.onload = () => {
+      freshScript.remove();
+      if (!window.PORTFOLIO_DATA) return;
+      const prevJson = JSON.stringify(DATA);
+      const nextJson = JSON.stringify(window.PORTFOLIO_DATA);
+      if (prevJson !== nextJson) {
+        DATA = window.PORTFOLIO_DATA;
+        syncDomFromData();
+        if (initialProject && !caseModal?.open) openProjectBySlug(initialProject);
+        else if (initialAlbum && !photoModal?.open) openPhotoSerie(initialAlbum);
+      }
+    };
+    freshScript.onerror = () => freshScript.remove();
+    document.head.appendChild(freshScript);
+  }
 })();
