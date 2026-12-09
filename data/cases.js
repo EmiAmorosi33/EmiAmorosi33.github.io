@@ -25,31 +25,31 @@ window.PORTFOLIO_DATA = {
     "reel": "Selección rápida de ritmo, cámara y color. Abrí el visor para ver la ficha completa o reproducir el reel.",
     "trabajos": "Estos son los proyectos más relevantes que trabajé. Tocá cualquier fila para abrir el caso.",
     "fotografia": "Álbumes con algunas de mis fotos favoritas. Tocá cualquiera para abrir la galería completa de imágenes.",
-    "perfil": "Cómo trabajo entre la cámara, el montaje y la fotografía fija."
+    "perfil": "Cómo es mi flujo de trabajo profesional"
   },
   "profile": {
     "lead": "Trabajo entre el rodaje y la isla de edición: pienso cada plano desde cómo va a cortar después y cada corte desde lo que la historia necesita respirar.",
-    "body": "[Placeholder para personalizar con tu voz] Me interesa participar en proyectos donde la narrativa visual y el ritmo tengan peso propio: desde videoclips y sesiones musicales hasta documentales, cortometrajes, rodajes de ficción y registros documentales de casamientos o eventos.",
+    "body": "Me interesa participar en proyectos donde la narrativa visual y el ritmo tengan peso propio: desde videoclips y sesiones musicales hasta documentales, cortometrajes, rodajes de ficción y registros documentales de casamientos o eventos.",
     "tools": [
       {
         "label": "Edición y color",
-        "value": "DaVinci Resolve (montaje, conformado, corrección de color)"
+        "value": "DaVinci Resolve (montaje, conformado, corrección de color)."
       },
       {
         "label": "Sonido",
-        "value": "Adobe Audition (limpieza de diálogos, mezcla y diseño sonoro)"
+        "value": "Adobe Audition (limpieza de diálogos, mezcla y diseño sonoro)."
       },
       {
         "label": "Fotografía",
-        "value": "Adobe Lightroom (selección, revelado y color consistente por serie)"
+        "value": "Adobe Lightroom (selección, revelado y color personalizado a tu gusto y consistente por serie)."
       },
       {
-        "label": "Gráfica",
-        "value": "Adobe Illustrator (títulos, placas, créditos y piezas gráficas)"
+        "label": "Diseño Gráfico",
+        "value": "Adobe Illustrator & Canva (títulos, placas, créditos y piezas gráficas)."
       },
       {
         "label": "Disponibilidad",
-        "value": "Proyectos freelance, productoras, artistas y cobertura de eventos"
+        "value": "Proyectos freelance, productoras, artistas y cobertura de eventos."
       }
     ]
   },
@@ -111,6 +111,31 @@ window.PORTFOLIO_DATA = {
       ],
       "result": "Publicado en instagram con +4000 vistas",
       "externalUrl": "https://www.instagram.com/reel/DIUpc0iAwbF/"
+    },
+    {
+      "slug": "proyecto-2-mxgfnr5x",
+      "code": "02",
+      "title": "La Bicicleta",
+      "genre": "Cortometraje",
+      "year": "2026",
+      "duration": "04:13",
+      "role": "Edición · Cámara · Color",
+      "filters": [
+        "cortometraje",
+        "camara",
+        "edicion"
+      ],
+      "thumb": "assets/img/proyecto-2-mxgfnr5x-mxgfu8bs.webp",
+      "thumbAlt": "Fotograma del proyecto",
+      "videoUrl": "https://youtu.be/tSjgDreevOg?si=9gxFjZmeczJbVooc",
+      "client": "Cortometraje para Producción Audiovisual II",
+      "process": "Fué un cortometraje que realizamos como grupo/productora Brick Producciones para la materia de Producción Audiovisual II, en el 3er año de la carrera de la Licenciatura en Comunicación. Yo participé en la edición, el color y la grabación del mismo.",
+      "tools": [
+        "DaVinci Resolve",
+        "Adobe Audition."
+      ],
+      "result": "Calificación excelente de 10.",
+      "externalUrl": ""
     }
   ],
   "photoSeries": [
