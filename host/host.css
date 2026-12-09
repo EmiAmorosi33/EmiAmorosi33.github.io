@@ -447,10 +447,10 @@
 
 .album-photo-tile img {
   width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+  height: 152px;
+  object-fit: contain;
   border-radius: 9px;
-  background: var(--well);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
 }
 
 .album-photo-actions {

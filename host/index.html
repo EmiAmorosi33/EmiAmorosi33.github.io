@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="host.css">
+  <link rel="stylesheet" href="../styles.css?v=2">
+  <link rel="stylesheet" href="host.css?v=2">
 </head>
 <body class="host-body">
   <header class="host-topbar">
@@ -375,13 +375,6 @@
               <span>Año</span>
               <input type="text" id="inp-album-year">
             </label>
-            <label class="field">
-              <span>Proporción</span>
-              <select id="inp-album-aspect">
-                <option value="3/2">Horizontal (3:2)</option>
-                <option value="4/5">Vertical (4:5)</option>
-              </select>
-            </label>
           </div>
 
           <label class="field">
@@ -396,7 +389,7 @@
 
           <div class="field-group">
             <div class="field-group-head">
-              <span class="field-label">Fotos del álbum (se optimizan a WebP automáticamente)</span>
+              <span class="field-label">Fotos del álbum (se adaptan automáticamente a horizontal o vertical y se optimizan a WebP)</span>
               <label class="host-mini-btn upload-inline">
                 <input type="file" id="inp-album-photos-file" accept="image/*" multiple>
                 + Agregar fotos
@@ -489,6 +482,6 @@
   </main>
 
   <script src="../data/cases.js"></script>
-  <script src="host.js?v=2"></script>
+  <script src="host.js?v=3"></script>
 </body>
 </html>

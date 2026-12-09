@@ -782,15 +782,6 @@
     bind("inp-album-specs", () => album.specs, (v) => (album.specs = v));
     bind("inp-album-desc", () => album.description, (v) => (album.description = v));
 
-    const aspectSel = document.getElementById("inp-album-aspect");
-    if (aspectSel) {
-      aspectSel.value = album.aspect || "3/2";
-      aspectSel.onchange = () => {
-        album.aspect = aspectSel.value;
-        markDirty();
-      };
-    }
-
     const photosList = document.getElementById("album-photos-list");
     if (photosList) {
       photosList.innerHTML = "";
@@ -873,7 +864,7 @@
       year: "2026",
       specs: "Lightroom",
       cover: "assets/placeholders/foto-rodaje.svg",
-      aspect: "3/2",
+      aspect: "auto",
       description: "",
       images: [
         { src: "assets/placeholders/foto-rodaje.svg", caption: "" }

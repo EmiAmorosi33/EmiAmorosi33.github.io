@@ -913,6 +913,109 @@
     closeDialogAnimated(lightboxModal);
   }
 
+  let albumLayoutRaf = 0;
+
+  function layoutAlbumGallery() {
+    if (!albumGalleryEl) return;
+    const containerWidth = albumGalleryEl.clientWidth;
+    if (containerWidth < 40) return;
+
+    const items = Array.from(albumGalleryEl.querySelectorAll(".album-item"));
+    if (!items.length) return;
+
+    const gap = 12;
+    let targetH = 260;
+    let maxH = 380;
+    if (containerWidth < 460) {
+      targetH = 165;
+      maxH = 270;
+    } else if (containerWidth < 700) {
+      targetH = 210;
+      maxH = 320;
+    }
+
+    const entries = items.map((el) => {
+      const im = el.querySelector("img");
+      let ratio = 1.33;
+      if (im && im.naturalWidth > 0 && im.naturalHeight > 0) {
+        ratio = Math.min(Math.max(im.naturalWidth / im.naturalHeight, 0.35), 3.5);
+      }
+      return { el, ratio };
+    });
+
+    const rows = [];
+    let currentRow = [];
+    let ratioSum = 0;
+
+    for (const entry of entries) {
+      currentRow.push(entry);
+      ratioSum += entry.ratio;
+
+      const totalGaps = gap * (currentRow.length - 1);
+      const rowWidthAtTarget = ratioSum * targetH + totalGaps;
+
+      if (rowWidthAtTarget >= containerWidth * 0.92) {
+        const hWith = (containerWidth - totalGaps) / ratioSum;
+        if (currentRow.length > 1 && hWith < targetH * 0.72) {
+          const popped = currentRow.pop();
+          const prevRatioSum = ratioSum - popped.ratio;
+          rows.push({ items: currentRow, ratioSum: prevRatioSum, justify: true });
+          currentRow = [popped];
+          ratioSum = popped.ratio;
+        } else {
+          rows.push({ items: currentRow, ratioSum, justify: true });
+          currentRow = [];
+          ratioSum = 0;
+        }
+      }
+    }
+
+    if (currentRow.length) {
+      const totalGaps = gap * (currentRow.length - 1);
+      const naturalW = ratioSum * targetH + totalGaps;
+      const justifyLast = naturalW >= containerWidth * 0.68;
+      rows.push({ items: currentRow, ratioSum, justify: justifyLast });
+    }
+
+    rows.forEach((row) => {
+      const totalGaps = gap * (row.items.length - 1);
+      const availW = Math.max(80, containerWidth - totalGaps);
+      const uncappedH = availW / row.ratioSum;
+      const isFlush = row.justify && uncappedH <= maxH;
+      const rowH = row.justify
+        ? Math.min(maxH, uncappedH)
+        : Math.min(targetH, uncappedH);
+      const roundedH = Math.max(90, Math.round(rowH));
+
+      let usedW = 0;
+      row.items.forEach((entry, idx) => {
+        const isLast = idx === row.items.length - 1;
+        let w = Math.max(56, Math.round(entry.ratio * rowH));
+        if (isFlush && isLast) {
+          w = Math.max(56, availW - usedW);
+        } else if (usedW + w > availW) {
+          w = Math.max(56, availW - usedW);
+        }
+        usedW += w;
+        entry.el.style.width = `${w}px`;
+        entry.el.style.height = `${roundedH}px`;
+      });
+    });
+  }
+
+  function scheduleAlbumLayout() {
+    if (albumLayoutRaf) return;
+    albumLayoutRaf = requestAnimationFrame(() => {
+      albumLayoutRaf = 0;
+      layoutAlbumGallery();
+    });
+  }
+
+  if (typeof ResizeObserver !== "undefined" && albumGalleryEl) {
+    new ResizeObserver(scheduleAlbumLayout).observe(albumGalleryEl);
+  }
+  window.addEventListener("resize", scheduleAlbumLayout);
+
   function renderAlbumModal(index) {
     const maxAlbum = DATA.photoSeries.length - 1;
     const clamped = Math.min(Math.max(index, 0), maxAlbum);
@@ -932,7 +1035,6 @@
 
     if (albumGalleryEl) {
       albumGalleryEl.innerHTML = "";
-      albumGalleryEl.dataset.aspect = album.aspect || "3/2";
       (album.images || []).forEach((imgObj, i) => {
         const itemBtn = document.createElement("button");
         itemBtn.type = "button";
@@ -940,9 +1042,11 @@
         itemBtn.setAttribute("aria-label", `Abrir foto ${i + 1} de ${album.title}`);
 
         const im = document.createElement("img");
+        im.decoding = "async";
+        im.addEventListener("load", scheduleAlbumLayout);
+        im.addEventListener("error", scheduleAlbumLayout);
         im.src = resolveMedia(imgObj.src);
         im.alt = imgObj.caption || album.title;
-        im.loading = "lazy";
         itemBtn.appendChild(im);
 
         itemBtn.addEventListener("click", () => renderLightbox(i));
@@ -956,6 +1060,7 @@
       openDialogAnimated(photoModal);
     }
     if (photoBodyEl) photoBodyEl.scrollTop = 0;
+    scheduleAlbumLayout();
   }
 
   function openPhotoSerie(slug) {
